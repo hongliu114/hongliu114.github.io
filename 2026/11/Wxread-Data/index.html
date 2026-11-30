@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="zh"><head>
+<title>微信读书实时数据 - HongLiu的小站</title>
+<meta charset="UTF-8">
+<meta name="keywords" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+
+<link rel="shortcut icon" href="/image/avator_1.jpg" type="image/x-icon" />
+<meta name="description" content=".wxread-app {     --wx-bg: #f8f8f8;     --wx-surface: #ffffff;     --wx-surface-muted: #f0f0f0;     --wx-ink: #231f1b;     --wx-ink-secondary: #685f56;     --wx-ink-muted: #988e83;     --wx-amber:">
+<meta property="og:type" content="article">
+<meta property="og:title" content="微信读书实时数据">
+<meta property="og:url" content="https://hongliu.icu/2026/11/Wxread-Data/index.html">
+<meta property="og:site_name" content="HongLiu的小站">
+<meta property="og:description" content=".wxread-app {     --wx-bg: #f8f8f8;     --wx-surface: #ffffff;     --wx-surface-muted: #f0f0f0;     --wx-ink: #231f1b;     --wx-ink-secondary: #685f56;     --wx-ink-muted: #988e83;     --wx-amber:">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-30T09:33:47.000Z">
+<meta property="article:modified_time" content="2026-11-30T15:01:45.310Z">
+<meta property="article:author" content="HongLiu">
+<meta property="article:tag" content="阅读">
+<meta property="article:tag" content="微信读书">
+<meta name="twitter:card" content="summary">
+
+<link rel="stylesheet" href="/lib/fancybox/fancybox.css">
+<link rel="stylesheet" href="/lib/mdui_043tiny/mdui.css">
+
+
+<link rel="stylesheet" href="/lib/iconfont/iconfont.css?v=1796051165134">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="/css/style.css?v=1796051165134">
+
+
+
+
+    
+        <link rel="stylesheet" href="/custom.css?v=1796051165135">
+    
+
+
+
+<script src="/lib/mdui_043tiny/mdui.js" async></script>
+<script src="/lib/fancybox/fancybox.umd.js" async></script>
+<script src="/lib/lax.min.js" async></script>
+
+
+<script async src="/js/app.js?v=1796051165135"></script>
+
+ 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?ee747b5c2e5f5223579bf6411c469fb6";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script defer src="https://umami.hongliu.icu/style.css" data-website-id="f89e7e02-e140-4e0b-87bc-99ab9b33505c"></script>
+
+
+<link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/rss.xml" title="HongLiu的小站" type="application/atom+xml">
+</head><body class="nexmoe mdui-drawer-body-left"><div id="nexmoe-background"><div class="nexmoe-bg" style="background-image: url(/image/banner_2.png)"></div><div class="mdui-appbar mdui-shadow-0"><div class="mdui-toolbar"><a class="mdui-btn mdui-btn-icon mdui-ripple" mdui-drawer="{target: &#039;#drawer&#039;, swipe: true}" title="menu"><i class="mdui-icon nexmoefont icon-menu"></i></a><div class="mdui-toolbar-spacer"></div><a class="mdui-btn mdui-btn-icon" href="/" title="HongLiu"><img src="/image/avator_1.jpg" alt="HongLiu"></a></div></div></div><div id="nexmoe-header"><div class="nexmoe-drawer mdui-drawer" id="drawer">
+    <div class="nexmoe-avatar mdui-ripple">
+        <a href="/" title="HongLiu">
+            <img src="/image/avator_1.jpg" alt="HongLiu" alt="HongLiu">
+        </a>
+    </div>
+    <div class="nexmoe-count">
+        <div><span>文章</span>44</div>
+        <div><span>标签</span>42</div>
+        <div><span>分类</span>9</div>
+    </div>
+    <div class="nexmoe-list mdui-list" mdui-collapse="{accordion: true}">
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/" title="首页">
+            <i class="mdui-list-item-icon nexmoefont icon-home"></i>
+            <div class="mdui-list-item-content">
+                首页
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/archive" title="文章归档">
+            <i class="mdui-list-item-icon nexmoefont icon-container"></i>
+            <div class="mdui-list-item-content">
+                文章归档
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/PY.html" title="友情链接">
+            <i class="mdui-list-item-icon nexmoefont icon-unorderedlist"></i>
+            <div class="mdui-list-item-content">
+                友情链接
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/about" title="关于">
+            <i class="mdui-list-item-icon nexmoefont icon-info-circle"></i>
+            <div class="mdui-list-item-content">
+                关于
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" target="_blank" rel="noopener" href="https://www.travellings.cn/plain.html" title="开往">
+            <i class="mdui-list-item-icon nexmoefont fa-solid fa-train-subway"></i>
+            <div class="mdui-list-item-content">
+                开往
+            </div>
+        </a>
+        
+    </div>
+    
+    
+        
+        <div class="nexmoe-widget-wrap">
+    <div class="nexmoe-widget nexmoe-search">
+        
+            <form id="search_form">
+                <label><input class="st-default-search-input" id="search_value" name="q" type="search" placeholder="搜索" style="
+                    font-size: 15px !important;
+                    height: 56px !important;
+                    background-image: none;
+                "></label>
+            </form>
+         
+    </div>
+</div>
+
+
+	<script async src="/js/search.js?v=1796051165135"></script>
+
+
+
+    
+        
+        <div class="nexmoe-widget-wrap">
+	<div class="nexmoe-widget nexmoe-social">
+		<a
+			class="mdui-ripple"
+			href="https://qm.qq.com/q/BqxvpkC1fG"
+			target="_blank"
+			mdui-tooltip="{content: 'QQ'}"
+			style="
+				color: rgb(249, 174, 8);
+				background-color: rgba(249, 174, 8, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-QQ"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://space.bilibili.com/412489247"
+			target="_blank"
+			mdui-tooltip="{content: '哔哩哔哩'}"
+			style="
+				color: rgb(231, 106, 141);
+				background-color: rgba(231, 106, 141, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-bilibili"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://github.com/hongliu114"
+			target="_blank"
+			mdui-tooltip="{content: 'GitHub'}"
+			style="
+				color: rgb(25, 23, 23);
+				background-color: rgba(25, 23, 23, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-github"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://www.zhihu.com/people/dai-fu-dian-de-fan-zhi-zi"
+			target="_blank"
+			mdui-tooltip="{content: '知乎'}"
+			style="
+				color: rgb(30, 136, 229);
+				background-color: rgba(30, 136, 229, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-zhihu"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="/rss.xml"
+			target="_blank"
+			mdui-tooltip="{content: 'RSS'}"
+			style="
+				color: rgb(247, 132, 34);
+				background-color: rgba(247, 132, 34, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-rss"
+			></i> </a
+		>
+	</div>
+</div>
+
+    
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <h3 class="nexmoe-widget-title">文章分类</h3>
+    <div class="nexmoe-widget">
+
+      <ul class="category-list">
+
+        
+
+
+        
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/其他/">其他</a>
+          <span class="category-list-count">4</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/半月刊/">半月刊</a>
+          <span class="category-list-count">11</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/国象/">国象</a>
+          <span class="category-list-count">1</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/手工教程/">手工教程</a>
+          <span class="category-list-count">1</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/技术文档/">技术文档</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/探索日记/">探索日记</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/日常/">日常</a>
+          <span class="category-list-count">6</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/杂谈/">杂谈</a>
+          <span class="category-list-count">7</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/知识笔记/">知识笔记</a>
+          <span class="category-list-count">10</span>
+        </li>
+
+        
+      </ul>
+
+    </div>
+  </div>
+
+
+    
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <div id="randomtagcloud" class="nexmoe-widget tagcloud nexmoe-rainbow">
+      <a href="/tags/HAM/" style="font-size: 11.25px;">HAM</a> <a href="/tags/RM/" style="font-size: 16.25px;">RM</a> <a href="/tags/%E4%B9%A6%E7%B1%8D/" style="font-size: 13.75px;">书籍</a> <a href="/tags/%E4%BF%9D%E7%A0%94/" style="font-size: 10px;">保研</a> <a href="/tags/%E5%8A%A8%E6%BC%AB/" style="font-size: 10px;">动漫</a> <a href="/tags/%E5%8C%97%E4%BA%AC/" style="font-size: 10px;">北京</a> <a href="/tags/%E5%9B%9E%E5%BF%86/" style="font-size: 10px;">回忆</a> <a href="/tags/%E5%9B%BD%E9%99%85%E8%B1%A1%E6%A3%8B/" style="font-size: 10px;">国际象棋</a> <a href="/tags/%E5%A4%8D%E5%8F%98/" style="font-size: 10px;">复变</a> <a href="/tags/%E5%A4%AA%E7%A9%BA/" style="font-size: 10px;">太空</a> <a href="/tags/%E5%BC%80%E6%BA%90/" style="font-size: 10px;">开源</a> <a href="/tags/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">微信读书</a> <a href="/tags/%E6%89%8B%E5%B7%A5/" style="font-size: 10px;">手工</a> <a href="/tags/%E6%8E%A7%E5%88%B6/" style="font-size: 10px;">控制</a> <a href="/tags/%E6%95%99%E7%A8%8B/" style="font-size: 11.25px;">教程</a> <a href="/tags/%E6%95%B0%E5%AD%A6/" style="font-size: 10px;">数学</a> <a href="/tags/%E6%95%B0%E7%94%B5/" style="font-size: 10px;">数电</a> <a href="/tags/%E6%96%B0%E5%B9%B4/" style="font-size: 11.25px;">新年</a> <a href="/tags/%E6%97%A5%E5%BF%97/" style="font-size: 15px;">日志</a> <a href="/tags/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F/" style="font-size: 10px;">明日方舟</a> <a href="/tags/%E6%98%A5%E5%A4%A9/" style="font-size: 11.25px;">春天</a> <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" style="font-size: 10px;">服务器</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" style="font-size: 12.5px;">机器人</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/" style="font-size: 10px;">机器人学</a> <a href="/tags/%E6%9D%82%E8%B0%88/" style="font-size: 18.75px;">杂谈</a> <a href="/tags/%E6%A8%A1%E7%94%B5/" style="font-size: 10px;">模电</a> <a href="/tags/%E6%B7%B1%E5%9C%B3/" style="font-size: 11.25px;">深圳</a> <a href="/tags/%E6%BD%AE%E5%B7%9E/" style="font-size: 10px;">潮州</a> <a href="/tags/%E7%94%9F%E6%B4%BB/" style="font-size: 20px;">生活</a> <a href="/tags/%E7%94%B5%E5%AD%90/" style="font-size: 15px;">电子</a> <a href="/tags/%E7%94%B5%E5%BD%B1/" style="font-size: 11.25px;">电影</a> <a href="/tags/%E7%94%B5%E8%B5%9B/" style="font-size: 10px;">电赛</a> <a href="/tags/%E7%A1%AC%E4%BB%B6/" style="font-size: 12.5px;">硬件</a> <a href="/tags/%E7%A7%8B%E5%A4%A9/" style="font-size: 12.5px;">秋天</a> <a href="/tags/%E7%AC%94%E8%AE%B0/" style="font-size: 17.5px;">笔记</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 11.25px;">网站</a> <a href="/tags/%E8%A5%BF%E5%AE%89/" style="font-size: 17.5px;">西安</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA/" style="font-size: 12.5px;">计算机</a> <a href="/tags/%E8%AF%97/" style="font-size: 10px;">诗</a> <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" style="font-size: 11.25px;">读书笔记</a> <a href="/tags/%E9%87%8D%E5%BA%86/" style="font-size: 10px;">重庆</a> <a href="/tags/%E9%98%85%E8%AF%BB/" style="font-size: 10px;">阅读</a>
+    </div>
+    
+      <script>
+        var maxTagcloud = parseInt(17);
+        var tags_length = parseInt(42);
+        var tags_arr = [];
+        for(var i = 0; i < tags_length; i++){
+          tags_arr.push(i);
+        }
+        tags_arr.sort(function (l, r) {
+          return Math.random() > 0.5 ? -1 : 1;
+        });
+        tags_arr = tags_arr.slice(0, maxTagcloud < tags_length ? tags_length - maxTagcloud : 0);
+        for(var tag_i = 0; tag_i < tags_arr.length; tag_i++){
+          document.getElementById("randomtagcloud").children[tags_arr[tag_i]].style.display = 'none';
+        }
+      </script>
+    
+  </div>
+
+    
+        
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <h3 class="nexmoe-widget-title">文章归档</h3>
+    <div class="nexmoe-widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/10/">十月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/09/">九月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">六月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">四月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/03/">三月 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/02/">二月 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/09/">九月 2025</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/08/">八月 2025</a><span class="archive-list-count">8</span></li></ul>
+    </div>
+  </div>
+
+
+
+    
+        
+        
+        
+   
+    <div class="nexmoe-copyright">
+        &copy; 2026 HongLiu
+        Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
+        & <a href="https://github.com/theme-nexmoe/hexo-theme-nexmoe" target="_blank">Nexmoe</a>
+        <div id="site-runtime" style="font-size:14px;color:#666;padding:8px;border-radius:6px;">
+  本站已运行: <span id="runtime-text">计算中...</span>
+</div>
+<script>
+  function updateRuntime() {
+    const siteLaunchDate = new Date('2025-08-15T01:25:00'); // 替换为您的建站时间
+    const now = new Date();
+    const diff = now - siteLaunchDate;
+
+    const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24) % 365);
+    const hours = Math.floor(diff / (1000 * 60 * 60) % 24);
+    const minutes = Math.floor(diff / (1000 * 60) % 60);
+    const seconds = Math.floor(diff / 1000 % 60);
+
+    let text = "";
+    if (years > 0) text += `${years} 年 `;
+    text += `${days} 天 ${hours} 小时 ${minutes} 分 ${seconds} 秒`;
+    
+    document.getElementById('runtime-text').innerText = text;
+  }
+  // 初始加载立即执行
+  updateRuntime();
+  // 每秒更新一次
+  setInterval(updateRuntime, 1000);
+</script>
+
+    </div>
+</div><!-- .nexmoe-drawer --></div><div id="nexmoe-content"><div class="nexmoe-primary"><div class="nexmoe-post">
+  <article>
+    
+        <div class="nexmoe-post-cover absolute" style="padding-top: 45.83333333333333%;"> 
+            <img src="/image/banner_30.png" alt="微信读书实时数据" loading="lazy">
+            <h1>微信读书实时数据</h1>
+        </div>
+    
+    
+    <div class="nexmoe-post-meta">
+    <div class="nexmoe-rainbow">
+        <a class="nexmoefont icon-calendar-fill">2026年11月30日</a>
+        
+            <a class="nexmoefont icon-appstore-fill -link" href="/categories/%E5%85%B6%E4%BB%96/">其他</a>
+        
+        
+    <a><i class="nexmoefont icon-areachart"></i>约2k字</a>
+    <a><i class="nexmoefont icon-time-circle-fill"></i>预计需要11分钟</a>
+
+        
+    </div>
+    
+    
+    
+    
+    
+</div>
+
+    
+<style>
+  .wxread-app {
+    --wx-bg: #f8f8f8;
+    --wx-surface: #ffffff;
+    --wx-surface-muted: #f0f0f0;
+    --wx-ink: #231f1b;
+    --wx-ink-secondary: #685f56;
+    --wx-ink-muted: #988e83;
+    --wx-amber: #ac662a;
+    --wx-amber-dark: #874718;
+    --wx-brown-deep: #471e09;
+
+    max-width: 920px;
+    margin: 12px auto 28px;
+    padding: 24px;
+    background: var(--wx-bg);
+    border: none;
+    border-radius: 0;
+    color: var(--wx-ink);
+    font-family: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .wxread-app *,
+  .wxread-app *::before,
+  .wxread-app *::after {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+  }
+
+  .wxread-app a {
+    color: inherit;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  .wxread-app img {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: block;
+  }
+
+  .wxread-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 加载与错误态 */
+  .wxread-status-box {
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--wx-surface);
+    border: none;
+    color: var(--wx-ink-secondary);
+    font-size: 14px;
+  }
+
+  .wxread-status-box.is-error {
+    color: #9f2d20;
+    background: #fff8f6;
+  }
+
+  .wxread-retry-btn {
+    margin-top: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--wx-amber);
+    background: var(--wx-surface);
+    color: var(--wx-amber);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .wxread-retry-btn:hover {
+    background: var(--wx-amber);
+    color: #fff;
+  }
+
+  /* 分区标题 */
+  .wxread-section {
+    margin-top: 24px;
+  }
+
+  .wxread-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .wxread-section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--wx-ink);
+    letter-spacing: -0.01em;
+  }
+
+  .wxread-section-title::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--wx-amber);
+    display: inline-block;
+  }
+
+  /* 通用无描边直角卡片 */
+  .wxread-card {
+    background: var(--wx-surface);
+    border: none;
+    padding: 16px;
+  }
+
+  /* 模块一：核心阅读概览 */
+  .wxread-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wxread-kpi-card {
+    background: var(--wx-surface);
+    border: none;
+    aspect-ratio: 16 / 9;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .wxread-kpi-label {
+    font-size: 13px;
+    color: var(--wx-ink-secondary);
+    line-height: 1.3;
+  }
+
+  .wxread-kpi-value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    color: var(--wx-brown-deep);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .wxread-kpi-num {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .wxread-kpi-unit {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 4px 0 2px;
+    color: var(--wx-brown-deep);
+  }
+
+  .wxread-lifetime-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wxread-lifetime-card {
+    background: var(--wx-surface);
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wxread-lifetime-label {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--wx-ink-secondary);
+  }
+
+  .wxread-lifetime-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--wx-brown-deep);
+  }
+
+  /* 模块二：年度阅读热力图（纯红棕色系） */
+  .wxread-heatmap-wrap {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .wxread-heatmap-inner {
+    min-width: 720px;
+    position: relative;
+  }
+
+  .wxread-heatmap-months {
+    display: grid;
+    grid-template-columns: 28px repeat(53, 1fr);
+    gap: 3px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: var(--wx-ink-muted);
+  }
+
+  .wxread-heatmap-months > div {
+    white-space: nowrap;
+    overflow: visible;
+    min-width: 0;
+  }
+
+  .wxread-heatmap-body {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 4px;
+    align-items: start;
+  }
+
+  .wxread-heatmap-days {
+    display: grid;
+    grid-template-rows: repeat(7, 11px);
+    gap: 3px;
+    font-size: 10px;
+    color: var(--wx-ink-muted);
+    line-height: 11px;
+  }
+
+  .wxread-heatmap-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 11px);
+    grid-auto-columns: 1fr;
+    gap: 3px;
+  }
+
+  .wxread-heat-cell {
+    width: 100%;
+    height: 11px;
+    min-width: 10px;
+    background: #f2ede7;
+    cursor: default;
+  }
+
+  .wxread-heat-cell.is-empty {
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .wxread-heat-cell[data-level="0"] { background: #f2ede7; }
+  .wxread-heat-cell[data-level="1"] { background: #f3d7c3; }
+  .wxread-heat-cell[data-level="2"] { background: #dfa47a; }
+  .wxread-heat-cell[data-level="3"] { background: #c26e3b; }
+  .wxread-heat-cell[data-level="4"] { background: #8c3b19; }
+
+  .wxread-heat-cell:not(.is-empty):hover {
+    outline: 1.5px solid var(--wx-ink);
+    outline-offset: -1px;
+  }
+
+  .wxread-heatmap-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--wx-ink-muted);
+  }
+
+  .wxread-legend-box {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+  }
+
+  .wxread-tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    padding: 5px 9px;
+    background: #231f1b;
+    color: #f8fff8;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -100%);
+    transition: opacity 100ms ease;
+    box-shadow: 0 4px 12px rgba(35, 31, 27, 0.2);
+  }
+
+  .wxread-tooltip.is-visible {
+    opacity: 1;
+  }
+
+  /* 模块三：近30天时长柱状图 */
+  .wxread-chart-box {
+    height: 225px;
+    position: relative;
+  }
+
+  .wxread-empty-inline {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--wx-ink-muted);
+    font-size: 13px;
+  }
+
+  /* 模块四 & 五：3:4 竖排书卡网格（每行 3 个） */
+  .wxread-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .wxread-vbook-card {
+    background: var(--wx-surface);
+    border: 1px solid transparent;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .wxread-vbook-card:hover {
+    border-color: var(--wx-amber);
+    transform: translateY(-1px);
+  }
+
+  .wxread-vbook-cover {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 14px 18px 18px 14px;
+  }
+
+  .wxread-vbook-cover img {
+    width: auto !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain;
+    box-shadow: 7px 7px 0 0 var(--wx-brown-deep) !important;
+  }
+
+  .wxread-cover-fallback {
+    width: 68%;
+    height: 100%;
+    background: linear-gradient(155deg, #f3e4d2 0%, #e4c6a3 100%);
+    color: var(--wx-amber-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: 7px 7px 0 0 var(--wx-brown-deep);
+  }
+
+  .wxread-vbook-bottom {
+    flex: 0 0 88px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--wx-surface);
+  }
+
+  /* 粗环进度条（宽度占比为之前两倍） */
+  .wxread-ring-wrap {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wxread-ring-svg {
+    width: 58px;
+    height: 58px;
+    transform: rotate(-90deg);
+  }
+
+  .wxread-ring-track {
+    fill: none;
+    stroke: #efe7de;
+    stroke-width: 8.5;
+  }
+
+  .wxread-ring-fill {
+    fill: none;
+    stroke: var(--wx-amber);
+    stroke-width: 8.5;
+    stroke-linecap: butt;
+  }
+
+  .wxread-ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--wx-ink);
+  }
+
+  /* 最近读完：透明底棕色 45 度斜线填充 + 同色文字与 #f8f8f8 外扩描边 */
+  .wxread-word-square {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      #ac662a 0px,
+      #ac662a 1.5px,
+      transparent 1.5px,
+      transparent 5.33px
+    );
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 2px;
+    text-align: center;
+  }
+
+  .wxread-word-square-line {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--wx-brown-deep);
+    -webkit-text-stroke: 6px #f8f8f8;
+    paint-order: stroke fill;
+    text-shadow:
+      -1px -1px 0 #f8f8f8,
+       1px -1px 0 #f8f8f8,
+      -1px  1px 0 #f8f8f8,
+       1px  1px 0 #f8f8f8;
+  }
+
+  .wxread-vbook-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .wxread-vbook-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--wx-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wxread-vbook-card:hover .wxread-vbook-title {
+    color: var(--wx-amber);
+  }
+
+  .wxread-vbook-author {
+    font-size: 11.5px;
+    color: var(--wx-ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wxread-vbook-time {
+    font-size: 11.5px;
+    color: var(--wx-ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 模块六：最近30天阅读分类环形饼图 */
+  .wxread-cat-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .wxread-donut-box {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .wxread-cat-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+
+  .wxread-cat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(172, 102, 42, 0.1);
+    font-size: 12.5px;
+  }
+
+  .wxread-cat-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .wxread-cat-swatch {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  .wxread-cat-name {
+    color: var(--wx-ink);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wxread-cat-val {
+    color: var(--wx-ink-secondary);
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  /* 模块七：最新一条笔记（无描边、无左侧棕色条） */
+  .wxread-note-card {
+    background: var(--wx-surface);
+    border: none;
+    padding: 18px 20px;
+  }
+
+  .wxread-quote-text {
+    font-size: 14.5px;
+    color: var(--wx-ink);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .wxread-thought-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--wx-bg);
+    border: none;
+    font-size: 13px;
+    color: var(--wx-ink-secondary);
+    line-height: 1.65;
+  }
+
+  .wxread-quote-meta {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(172, 102, 42, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--wx-ink-muted);
+  }
+
+  @media (max-width: 768px) {
+    .wxread-app {
+      padding: 16px;
+    }
+    .wxread-kpi-grid {
+      grid-template-columns: 1fr;
+    }
+    .wxread-kpi-card {
+      aspect-ratio: auto;
+    }
+    .wxread-lifetime-grid {
+      grid-template-columns: 1fr;
+    }
+    .wxread-shelf-grid {
+      grid-template-columns: 1fr;
+    }
+    .wxread-cat-layout {
+      grid-template-columns: 1fr;
+    }
+    .wxread-cat-legend {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="wxread-app" id="wxread-app">
+  <div id="wxread-status" class="wxread-status-box">正在加载微信读书数据...</div>
+  <div id="wxread-body" style="display:none;"></div>
+</div>
+
+<div id="wxread-tooltip" class="wxread-tooltip wxread-num"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  const API_BASE = "https://hongliu.xyz/api/weread";
+  const DONUT_COLORS = [
+    "#8c3b19",
+    "#ac662a",
+    "#c97c42",
+    "#dfa47a",
+    "#ecc4a3",
+    "#6b3317",
+    "#b88a68",
+    "#d8b79e"
+  ];
+
+  let dashboardData = null;
+  let barChart = null;
+  let donutChart = null;
+
+  const statusEl = document.getElementById("wxread-status");
+  const bodyEl = document.getElementById("wxread-body");
+  const tooltipEl = document.getElementById("wxread-tooltip");
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDuration(seconds) {
+    const sec = Math.max(0, Math.round(Number(seconds) || 0));
+    if (sec === 0) return "0分钟";
+    const totalMinutes = Math.floor(sec / 60);
+    if (totalMinutes === 0) return "不足1分钟";
+    const h = Math.floor(totalMinutes / 60);
+    const m = totalMinutes % 60;
+    if (h === 0) return m + "分钟";
+    if (m === 0) return h + "小时";
+    return h + "小时" + m + "分钟";
+  }
+
+  function formatHoursDecimal(seconds) {
+    const sec = Math.max(0, Number(seconds) || 0);
+    const hours = sec / 3600;
+    return hours.toFixed(1) + " 小时";
+  }
+
+  function formatDate(ts) {
+    if (!ts) return "—";
+    const ms = Number(ts) > 1e12 ? Number(ts) : Number(ts) * 1000;
+    const d = new Date(ms);
+    if (Number.isNaN(d.getTime())) return "—";
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function formatWordCount(count) {
+    const n = Number(count) || 0;
+    if (n <= 0) return "—";
+    if (n >= 10000) return (n / 10000).toFixed(1) + " 万字";
+    return n.toLocaleString("zh-CN") + " 字";
+  }
+
+  function formatSquareWordCount(count) {
+    const n = Number(count) || 0;
+    if (n <= 0) {
+      return { num: "—", unit: "万字" };
+    }
+    if (n >= 10000) {
+      return { num: (n / 10000).toFixed(1), unit: "万字" };
+    }
+    return { num: (n / 10000).toFixed(2), unit: "万字" };
+  }
+
+  function getBookLink(book) {
+    if (!book) return "";
+    return book.readerLink || book.deepLink || "";
+  }
+
+  function renderVerticalCover(cover, title) {
+    const firstChar = escapeHtml((title || "书").trim().slice(0, 1));
+    const fallback = '<div class="wxread-cover-fallback">' + firstChar + "</div>";
+    if (!cover) {
+      return '<div class="wxread-vbook-cover">' + fallback + "</div>";
+    }
+    // 拆分标签名避免 Hexo Nexmoe 主题正则将脚本内 <img> 改写为 fancybox
+    const imgOpen = "<" + "img";
+    return (
+      '<div class="wxread-vbook-cover">' +
+      imgOpen + ' src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title || "封面") + '" data-fallback="' + firstChar + '" referrerpolicy="no-referrer" loading="lazy">' +
+      "</div>"
+    );
+  }
+
+  function buildShell() {
+    bodyEl.innerHTML =
+      '<div class="wxread-section" style="margin-top:0;">' +
+        '<div id="wxread-kpi-grid" class="wxread-kpi-grid"></div>' +
+        '<div id="wxread-lifetime-grid" class="wxread-lifetime-grid"></div>' +
+      "</div>" +
+      '<div class="wxread-section">' +
+        '<div class="wxread-section-head">' +
+          '<div class="wxread-section-title">年度阅读热力图</div>' +
+          '<div class="wxread-heatmap-legend">' +
+            "<span>少</span>" +
+            '<span class="wxread-legend-box" style="background:#f2ede7;"></span>' +
+            '<span class="wxread-legend-box" style="background:#f3d7c3;"></span>' +
+            '<span class="wxread-legend-box" style="background:#dfa47a;"></span>' +
+            '<span class="wxread-legend-box" style="background:#c26e3b;"></span>' +
+            '<span class="wxread-legend-box" style="background:#8c3b19;"></span>' +
+            "<span>多</span>" +
+          "</div>" +
+        "</div>" +
+        '<div class="wxread-card">' +
+          '<div class="wxread-heatmap-wrap"><div id="wxread-heatmap" class="wxread-heatmap-inner"></div></div>' +
+        "</div>" +
+      "</div>" +
+      '<div class="wxread-section">' +
+        '<div class="wxread-section-head">' +
+          '<div class="wxread-section-title">近30天阅读时长分布</div>' +
+        "</div>" +
+        '<div class="wxread-card">' +
+          '<div id="wxread-chart-wrap" class="wxread-chart-box"><canvas id="wxread-bar-canvas"></canvas></div>' +
+        "</div>" +
+      "</div>" +
+      '<div class="wxread-section">' +
+        '<div class="wxread-section-head">' +
+          '<div class="wxread-section-title">最近在读</div>' +
+        "</div>" +
+        '<div id="wxread-recent-grid" class="wxread-shelf-grid"></div>' +
+      "</div>" +
+      '<div class="wxread-section">' +
+        '<div class="wxread-section-head">' +
+          '<div class="wxread-section-title">最近读完</div>' +
+        "</div>" +
+        '<div id="wxread-finished-grid" class="wxread-shelf-grid"></div>' +
+      "</div>" +
+      '<div class="wxread-section">' +
+        '<div class="wxread-section-head">' +
+          '<div class="wxread-section-title">最近阅读分类</div>' +
+        "</div>" +
+        '<div class="wxread-card">' +
+          '<div id="wxread-cat-wrap" class="wxread-cat-layout"></div>' +
+        "</div>" +
+      "</div>" +
+      '<div class="wxread-section">' +
+        '<div class="wxread-section-head">' +
+          '<div class="wxread-section-title">最新笔记</div>' +
+        "</div>" +
+        '<div id="wxread-latest-note"></div>' +
+      "</div>";
+  }
+
+  function formatKpiDurationHtml(seconds) {
+    const sec = Math.max(0, Math.round(Number(seconds) || 0));
+    const totalMinutes = Math.floor(sec / 60);
+    const h = Math.floor(totalMinutes / 60);
+    const m = totalMinutes % 60;
+    if (h === 0) {
+      return '<span class="wxread-kpi-num">' + m + '</span><span class="wxread-kpi-unit">分钟</span>';
+    }
+    if (m === 0) {
+      return '<span class="wxread-kpi-num">' + h + '</span><span class="wxread-kpi-unit">小时</span>';
+    }
+    return (
+      '<span class="wxread-kpi-num">' + h + '</span><span class="wxread-kpi-unit">小时</span>' +
+      '<span class="wxread-kpi-num">' + m + '</span><span class="wxread-kpi-unit">分钟</span>'
+    );
+  }
+
+  function renderModuleOne() {
+    const monthly = dashboardData.readdata.monthly || {};
+    const overall = dashboardData.readdata.overall || {};
+    const share = overall.shareInfo || {};
+
+    const statItems = Array.isArray(monthly.readStat) ? monthly.readStat : [];
+    const finishItem = statItems.find(function (s) { return s.stat === "读完"; });
+    const monthFinishedRaw = finishItem ? String(finishItem.counts || "0本") : "0本";
+    const monthFinishedNum = (monthFinishedRaw.match(/\d+/) || ["0"])[0];
+    const dayAvgHours = (Math.max(0, Number(monthly.dayAverageReadTime) || 0) / 3600).toFixed(1);
+
+    document.getElementById("wxread-kpi-grid").innerHTML =
+      '<div class="wxread-kpi-card">' +
+        '<div class="wxread-kpi-label">本月阅读时长</div>' +
+        '<div class="wxread-kpi-value wxread-num">' + formatKpiDurationHtml(monthly.totalReadTime) + "</div>" +
+      "</div>" +
+      '<div class="wxread-kpi-card">' +
+        '<div class="wxread-kpi-label">日均阅读小时</div>' +
+        '<div class="wxread-kpi-value wxread-num"><span class="wxread-kpi-num">' + dayAvgHours + '</span><span class="wxread-kpi-unit">小时</span></div>' +
+      "</div>" +
+      '<div class="wxread-kpi-card">' +
+        '<div class="wxread-kpi-label">本月读完</div>' +
+        '<div class="wxread-kpi-value wxread-num"><span class="wxread-kpi-num">' + escapeHtml(monthFinishedNum) + '</span><span class="wxread-kpi-unit">本</span></div>' +
+      "</div>";
+
+    document.getElementById("wxread-lifetime-grid").innerHTML =
+      '<div class="wxread-lifetime-card">' +
+        '<span class="wxread-lifetime-label">累计阅读</span>' +
+        '<span class="wxread-lifetime-val wxread-num">' + formatDuration(overall.totalReadTime) + "</span>" +
+      "</div>" +
+      '<div class="wxread-lifetime-card">' +
+        '<span class="wxread-lifetime-label">累计字数</span>' +
+        '<span class="wxread-lifetime-val wxread-num">' + formatWordCount(share.readingWordCount) + "</span>" +
+      "</div>";
+  }
+
+  function getHeatLevel(sec) {
+    if (!sec || sec <= 0) return 0;
+    if (sec < 1800) return 1;
+    if (sec < 3600) return 2;
+    if (sec < 7200) return 3;
+    return 4;
+  }
+
+  function renderHeatmap() {
+    const annually = dashboardData.readdata.annually || {};
+    const dailyMap = annually.dailyReadTimes || {};
+    const entries = Object.keys(dailyMap)
+      .map(function (k) { return { ts: Number(k), sec: Number(dailyMap[k]) || 0 }; })
+      .filter(function (item) { return !Number.isNaN(item.ts) && item.ts > 0; })
+      .sort(function (a, b) { return a.ts - b.ts; });
+
+    const container = document.getElementById("wxread-heatmap");
+    if (!entries.length) {
+      container.innerHTML = '<div class="wxread-empty-inline">暂无年度每日阅读明细</div>';
+      return;
+    }
+
+    const firstDay = new Date(entries[0].ts * 1000);
+    const padStart = (firstDay.getDay() + 6) % 7;
+
+    const cells = [];
+    for (let i = 0; i < padStart; i++) {
+      cells.push({ empty: true });
+    }
+    entries.forEach(function (item) {
+      const d = new Date(item.ts * 1000);
+      cells.push({
+        empty: false,
+        dateStr: formatDate(item.ts),
+        sec: item.sec,
+        level: getHeatLevel(item.sec),
+        month: d.getMonth() + 1,
+        dayOfMonth: d.getDate()
+      });
+    });
+
+    const totalCols = Math.ceil(cells.length / 7);
+    const monthLabels = new Array(totalCols).fill("");
+    let lastMonth = -1;
+    for (let col = 0; col < totalCols; col++) {
+      for (let row = 0; row < 7; row++) {
+        const cell = cells[col * 7 + row];
+        if (cell && !cell.empty) {
+          if (cell.month !== lastMonth && (col === 0 || cell.dayOfMonth <= 7)) {
+            monthLabels[col] = cell.month + "月";
+            lastMonth = cell.month;
+          }
+          break;
+        }
+      }
+    }
+
+    const monthsHtml =
+      "<div></div>" +
+      monthLabels.map(function (m) { return "<div>" + m + "</div>"; }).join("");
+
+    const gridHtml = cells
+      .map(function (cell) {
+        if (cell.empty) return '<div class="wxread-heat-cell is-empty"></div>';
+        return (
+          '<div class="wxread-heat-cell" data-level="' + cell.level +
+          '" data-date="' + cell.dateStr +
+          '" data-sec="' + cell.sec + '"></div>'
+        );
+      })
+      .join("");
+
+    container.innerHTML =
+      '<div class="wxread-heatmap-months" style="grid-template-columns: 28px repeat(' + totalCols + ', 1fr);">' + monthsHtml + "</div>" +
+      '<div class="wxread-heatmap-body">' +
+        '<div class="wxread-heatmap-days">' +
+          "<div>一</div><div></div><div>三</div><div></div><div>五</div><div></div><div>日</div>" +
+        "</div>" +
+        '<div class="wxread-heatmap-grid">' + gridHtml + "</div>" +
+      "</div>";
+
+    const gridEl = container.querySelector(".wxread-heatmap-grid");
+    gridEl.addEventListener("mousemove", function (e) {
+      const target = e.target.closest(".wxread-heat-cell:not(.is-empty)");
+      if (!target) {
+        tooltipEl.classList.remove("is-visible");
+        return;
+      }
+      const dateStr = target.getAttribute("data-date");
+      const sec = Number(target.getAttribute("data-sec")) || 0;
+      tooltipEl.textContent = dateStr + " · " + (sec > 0 ? formatDuration(sec) : "未阅读");
+      tooltipEl.style.left = e.clientX + "px";
+      tooltipEl.style.top = (e.clientY - 10) + "px";
+      tooltipEl.classList.add("is-visible");
+    });
+
+    gridEl.addEventListener("mouseleave", function () {
+      tooltipEl.classList.remove("is-visible");
+    });
+  }
+
+  function renderLast30DaysChart() {
+    const annually = dashboardData.readdata.annually || {};
+    const monthly = dashboardData.readdata.monthly || {};
+    const dailyMap = annually.dailyReadTimes || monthly.readTimes || {};
+    const wrapEl = document.getElementById("wxread-chart-wrap");
+
+    const nowSec = Math.floor(Date.now() / 1000) + 86400;
+    let entries = Object.keys(dailyMap)
+      .map(function (k) { return { ts: Number(k), sec: Number(dailyMap[k]) || 0 }; })
+      .filter(function (item) { return !Number.isNaN(item.ts) && item.ts > 0 && item.ts <= nowSec; })
+      .sort(function (a, b) { return a.ts - b.ts; });
+
+    if (entries.length > 30) {
+      entries = entries.slice(entries.length - 30);
+    }
+
+    if (barChart) {
+      barChart.destroy();
+      barChart = null;
+    }
+
+    if (!entries.length || !entries.some(function (e) { return e.sec > 0; })) {
+      wrapEl.innerHTML = '<div class="wxread-empty-inline">近30天暂无阅读时长记录</div>';
+      return;
+    }
+
+    const labels = entries.map(function (item) {
+      const d = new Date(item.ts * 1000);
+      return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    });
+
+    const values = entries.map(function (item) {
+      return Math.round(item.sec / 60);
+    });
+    const maxVal = Math.max.apply(null, values);
+
+    wrapEl.innerHTML = '<canvas id="wxread-bar-canvas"></canvas>';
+    const ctx = document.getElementById("wxread-bar-canvas");
+
+    barChart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: "阅读时长",
+            data: values,
+            backgroundColor: values.map(function (v) {
+              return v === maxVal && maxVal > 0 ? "#8c3b19" : "rgba(172, 102, 42, 0.78)";
+            }),
+            hoverBackgroundColor: "#c26e3b",
+            borderRadius: 0,
+            maxBarThickness: 22
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
+        transitions: {
+          active: {
+            animation: {
+              duration: 120
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            animation: {
+              duration: 120
+            },
+            backgroundColor: "#231f1b",
+            titleColor: "#f8f8f8",
+            bodyColor: "#f3d7c3",
+            padding: 10,
+            cornerRadius: 0,
+            displayColors: false,
+            callbacks: {
+              label: function (ctxItem) {
+                const rawSec = entries[ctxItem.dataIndex]?.sec || 0;
+                return "阅读时长：" + formatDuration(rawSec);
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: "#8c8175",
+              font: { size: 11 },
+              maxRotation: 0,
+              autoSkip: true,
+              maxTicksLimit: 10
+            },
+            border: { color: "rgba(172, 102, 42, 0.18)" }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(172, 102, 42, 0.08)" },
+            ticks: {
+              color: "#8c8175",
+              font: { size: 11 },
+              callback: function (v) { return v + "m"; }
+            },
+            border: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  function buildReadingTimeLookup() {
+    const map = new Map();
+    const recent = dashboardData.shelf?.recentBooks || [];
+    recent.forEach(function (b) {
+      if (b.bookId && b.readingTime > 0) map.set(String(b.bookId), b.readingTime);
+    });
+    ["overall", "annually", "monthly"].forEach(function (mode) {
+      const list = dashboardData.readdata?.[mode]?.readLongest || [];
+      list.forEach(function (item) {
+        const bid = item.book?.bookId ? String(item.book.bookId) : "";
+        if (bid && item.readTime > 0 && !map.has(bid)) {
+          map.set(bid, item.readTime);
+        }
+      });
+    });
+    return map;
+  }
+
+  function renderRecentBooks() {
+    const recent = (dashboardData.shelf?.recentBooks || []).slice(0, 3);
+    const gridEl = document.getElementById("wxread-recent-grid");
+
+    if (!recent.length) {
+      gridEl.innerHTML = '<div class="wxread-card"><div class="wxread-empty-inline">暂无最近阅读记录</div></div>';
+      return;
+    }
+
+    const radius = 20;
+    const circumference = 2 * Math.PI * radius;
+
+    gridEl.innerHTML = recent
+      .map(function (book) {
+        const progress = typeof book.progress === "number" ? Math.max(0, Math.min(100, book.progress)) : 0;
+        const offset = circumference * (1 - progress / 100);
+        const link = getBookLink(book);
+        const titleHtml = link
+          ? '<a class="wxread-vbook-title" href="' + escapeHtml(link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(book.title) + "</a>"
+          : '<div class="wxread-vbook-title">' + escapeHtml(book.title) + "</div>";
+
+        return (
+          '<div class="wxread-vbook-card">' +
+            renderVerticalCover(book.cover, book.title) +
+            '<div class="wxread-vbook-bottom">' +
+              '<div class="wxread-ring-wrap" title="阅读进度 ' + progress + '%">' +
+                '<svg class="wxread-ring-svg" viewBox="0 0 58 58">' +
+                  '<circle class="wxread-ring-track" cx="29" cy="29" r="' + radius + '"></circle>' +
+                  '<circle class="wxread-ring-fill" cx="29" cy="29" r="' + radius +
+                    '" stroke-dasharray="' + circumference.toFixed(2) +
+                    '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>' +
+                "</svg>" +
+                '<div class="wxread-ring-label wxread-num">' + progress + "%</div>" +
+              "</div>" +
+              '<div class="wxread-vbook-info">' +
+                titleHtml +
+                '<div class="wxread-vbook-author">' + escapeHtml(book.author || "未知作者") + "</div>" +
+                '<div class="wxread-vbook-time wxread-num">' + formatDuration(book.readingTime) + "</div>" +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  function renderFinishedBooks() {
+    const shelf = dashboardData.shelf || {};
+    const timeLookup = buildReadingTimeLookup();
+
+    let finished = Array.isArray(shelf.finishedBooks) && shelf.finishedBooks.length
+      ? shelf.finishedBooks.slice(0, 6)
+      : (shelf.books || [])
+          .filter(function (b) { return b.finishReading === 1; })
+          .sort(function (a, b) { return (b.readUpdateTime || 0) - (a.readUpdateTime || 0); })
+          .slice(0, 6);
+
+    const gridEl = document.getElementById("wxread-finished-grid");
+    if (!finished.length) {
+      gridEl.innerHTML = '<div class="wxread-card"><div class="wxread-empty-inline">暂无最近读完记录</div></div>';
+      return;
+    }
+
+    gridEl.innerHTML = finished
+      .map(function (book) {
+        const link = getBookLink(book);
+        const titleHtml = link
+          ? '<a class="wxread-vbook-title" href="' + escapeHtml(link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(book.title) + "</a>"
+          : '<div class="wxread-vbook-title">' + escapeHtml(book.title) + "</div>";
+
+        const wordInfo = formatSquareWordCount(book.wordCount);
+        const readSec = book.readingTime || timeLookup.get(String(book.bookId)) || 0;
+        const timeText = readSec > 0 ? formatDuration(readSec) : "已读完";
+
+        return (
+          '<div class="wxread-vbook-card">' +
+            renderVerticalCover(book.cover, book.title) +
+            '<div class="wxread-vbook-bottom">' +
+              '<div class="wxread-word-square">' +
+                '<div class="wxread-word-square-line wxread-num">' + escapeHtml(wordInfo.num) + "</div>" +
+                '<div class="wxread-word-square-line">' + escapeHtml(wordInfo.unit) + "</div>" +
+              "</div>" +
+              '<div class="wxread-vbook-info">' +
+                titleHtml +
+                '<div class="wxread-vbook-author">' + escapeHtml(book.author || "未知作者") + "</div>" +
+                '<div class="wxread-vbook-time wxread-num">' + escapeHtml(timeText) + "</div>" +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  function renderCategoryDonut() {
+    const wrapEl = document.getElementById("wxread-cat-wrap");
+    const books = dashboardData.shelf?.books || [];
+    const cutoff = Math.floor(Date.now() / 1000) - 30 * 86400;
+
+    const recent30Books = books.filter(function (b) {
+      return (b.readUpdateTime || 0) >= cutoff;
+    });
+
+    const countMap = new Map();
+    recent30Books.forEach(function (b) {
+      const rawCat = (b.category || "").trim();
+      const topCat = rawCat ? rawCat.split("-")[0].trim() : "个人导入/未分类";
+      countMap.set(topCat, (countMap.get(topCat) || 0) + 1);
+    });
+
+    let items = Array.from(countMap.entries())
+      .map(function (pair) { return { name: pair[0], value: pair[1] }; })
+      .sort(function (a, b) { return b.value - a.value; });
+
+    if (!items.length) {
+      const pref = dashboardData.readdata?.monthly?.preferCategory || [];
+      items = pref
+        .filter(function (c) { return (c.readingCount || 0) > 0; })
+        .map(function (c) { return { name: c.categoryTitle || "其他", value: c.readingCount || 0 }; })
+        .sort(function (a, b) { return b.value - a.value; });
+    }
+
+    if (donutChart) {
+      donutChart.destroy();
+      donutChart = null;
+    }
+
+    if (!items.length) {
+      wrapEl.innerHTML = '<div class="wxread-empty-inline">近30天暂无阅读分类数据</div>';
+      return;
+    }
+
+    // 合并超出 7 项的长尾为「其他」
+    if (items.length > 7) {
+      const head = items.slice(0, 7);
+      const otherSum = items.slice(7).reduce(function (acc, it) { return acc + it.value; }, 0);
+      head.push({ name: "其他", value: otherSum });
+      items = head;
+    }
+
+    const total = items.reduce(function (acc, it) { return acc + it.value; }, 0) || 1;
+
+    const legendHtml = items
+      .map(function (it, idx) {
+        const color = DONUT_COLORS[idx % DONUT_COLORS.length];
+        const pct = Math.round((it.value / total) * 100);
+        return (
+          '<div class="wxread-cat-row">' +
+            '<span class="wxread-cat-left">' +
+              '<span class="wxread-cat-swatch" style="background:' + color + ';"></span>' +
+              '<span class="wxread-cat-name">' + escapeHtml(it.name) + "</span>" +
+            "</span>" +
+            '<span class="wxread-cat-val wxread-num">' + it.value + " 本 · " + pct + "%</span>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    wrapEl.innerHTML =
+      '<div class="wxread-donut-box"><canvas id="wxread-donut-canvas"></canvas></div>' +
+      '<div class="wxread-cat-legend">' + legendHtml + "</div>";
+
+    const ctx = document.getElementById("wxread-donut-canvas");
+    donutChart = new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: items.map(function (it) { return it.name; }),
+        datasets: [
+          {
+            data: items.map(function (it) { return it.value; }),
+            backgroundColor: items.map(function (_, idx) { return DONUT_COLORS[idx % DONUT_COLORS.length]; }),
+            borderColor: "#ffffff",
+            borderWidth: 2,
+            hoverOffset: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "58%",
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#231f1b",
+            titleColor: "#f8fff8",
+            bodyColor: "#f3d7c3",
+            padding: 10,
+            cornerRadius: 0,
+            displayColors: false,
+            callbacks: {
+              label: function (ctxItem) {
+                const v = ctxItem.raw || 0;
+                const pct = Math.round((v / total) * 100);
+                return ctxItem.label + "：" + v + " 本 (" + pct + "%)";
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  async function renderLatestNote() {
+    const container = document.getElementById("wxread-latest-note");
+    const books = dashboardData.notebooks?.books || [];
+    if (!books.length) {
+      container.innerHTML = '<div class="wxread-note-card"><div class="wxread-empty-inline">暂无笔记记录</div></div>';
+      return;
+    }
+
+    const sortedBooks = [...books].sort(function (a, b) { return (b.sort || 0) - (a.sort || 0); });
+    container.innerHTML = '<div class="wxread-note-card"><div class="wxread-empty-inline">正在加载最新笔记...</div></div>';
+
+    // 依次尝试最近更新的笔记本，直到找到至少一条可展示的划线或想法
+    for (let i = 0; i < Math.min(3, sortedBooks.length); i++) {
+      const nb = sortedBooks[i];
+      try {
+        const res = await fetch(API_BASE + "/notes?bookId=" + encodeURIComponent(nb.bookId));
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (!json.ok || !json.data) continue;
+
+        const highlights = Array.isArray(json.data.highlights) ? json.data.highlights : [];
+        const reviews = Array.isArray(json.data.reviews) ? json.data.reviews : [];
+        const merged = [];
+
+        reviews.forEach(function (r) {
+          if (!r.content && !r.abstract) return;
+          merged.push({
+            quote: r.abstract || "",
+            thought: r.content || "",
+            chapter: r.chapterName || "",
+            createTime: r.createTime || 0
+          });
+        });
+        highlights.forEach(function (h) {
+          if (!h.markText) return;
+          merged.push({
+            quote: h.markText,
+            thought: "",
+            chapter: h.chapterTitle || "",
+            createTime: h.createTime || 0
+          });
+        });
+
+        if (!merged.length) continue;
+
+        merged.sort(function (a, b) { return b.createTime - a.createTime; });
+        const latest = merged[0];
+        const bookTitle = nb.book?.title || json.data.book?.title || "未知书籍";
+        const bookAuthor = nb.book?.author || json.data.book?.author || "";
+
+        container.innerHTML =
+          '<div class="wxread-note-card">' +
+            (latest.quote ? '<div class="wxread-quote-text">' + escapeHtml(latest.quote) + "</div>" : "") +
+            (latest.thought ? '<div class="wxread-thought-box"><strong>想法：</strong>' + escapeHtml(latest.thought) + "</div>" : "") +
+            '<div class="wxread-quote-meta wxread-num">' +
+              "<span>《" + escapeHtml(bookTitle) + "》" + (bookAuthor ? " · " + escapeHtml(bookAuthor) : "") + (latest.chapter ? " · " + escapeHtml(latest.chapter) : "") + "</span>" +
+              "<span>" + formatDate(latest.createTime) + "</span>" +
+            "</div>" +
+          "</div>";
+        return;
+      } catch (e) {
+        // 尝试下一本
+      }
+    }
+
+    container.innerHTML = '<div class="wxread-note-card"><div class="wxread-empty-inline">暂无可展示的最新笔记</div></div>';
+  }
+
+  async function init() {
+    statusEl.className = "wxread-status-box";
+    statusEl.textContent = "正在加载微信读书数据...";
+    statusEl.style.display = "block";
+    bodyEl.style.display = "none";
+
+    try {
+      const res = await fetch(API_BASE + "/dashboard");
+      if (!res.ok) throw new Error("请求失败 (HTTP " + res.status + ")");
+      const json = await res.json();
+      if (!json.ok || !json.data) throw new Error("返回数据格式异常");
+
+      dashboardData = json.data;
+      statusEl.style.display = "none";
+      bodyEl.style.display = "block";
+
+      buildShell();
+      renderModuleOne();
+      renderHeatmap();
+      renderLast30DaysChart();
+      renderRecentBooks();
+      renderFinishedBooks();
+      renderCategoryDonut();
+      renderLatestNote();
+    } catch (err) {
+      statusEl.className = "wxread-status-box is-error";
+      statusEl.innerHTML =
+        "<div>微信读书数据加载失败：" + escapeHtml(err.message) + "</div>" +
+        '<button type="button" class="wxread-retry-btn" id="wxread-retry">重新加载</button>';
+      const retryBtn = document.getElementById("wxread-retry");
+      if (retryBtn) retryBtn.addEventListener("click", init);
+    }
+  }
+
+  bodyEl.addEventListener("error", function (e) {
+    const target = e.target;
+    if (target && target.tagName === "IMG" && target.hasAttribute("data-fallback")) {
+      const ch = target.getAttribute("data-fallback") || "书";
+      const parent = target.parentNode;
+      if (parent) {
+        parent.innerHTML = '<div class="wxread-cover-fallback">' + escapeHtml(ch) + "</div>";
+      }
+    }
+  }, true);
+
+  init();
+})();
+</script>
+
+
+    
+  </article>
+
+  
+      
+
+  
+  
+  <div class="nexmoe-post-meta nexmoe-rainbow">
+   
+    
+        <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" rel="tag">微信读书</a> <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E9%98%85%E8%AF%BB/" rel="tag">阅读</a>
+    
+</div>
+  
+  
+    <script async src="/js/copy-codeblock.js?v=1796051163983"></script>
+  
+
+  
+      <div class="nexmoe-post-footer">
+          <div id="comment-card" class="comment-card">
+  <div class="main-title-bar">
+    <div class="main-title-dot"></div>
+    <div class="main-title">评论</div>
+  </div>
+  <div id="twikoo" class="twikoo-container">
+    <div class="twikoo-loading">评论加载中…</div>
+    <div class="twikoo-error" style="display:none;color:#999;margin-top:8px;">评论加载失败，若持续失败请联系站长或稍后重试。</div>
+  </div>
+</div>
+<script>
+  // 动态注入 Twikoo 脚本并添加错误回退
+  (function(){
+    function tryLoad(src, onload, onerror){
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = onload;
+      s.onerror = onerror;
+      (document.head || document.body).appendChild(s);
+    }
+
+    function showError(){
+      var err = document.querySelector('#twikoo .twikoo-error');
+      var load = document.querySelector('#twikoo .twikoo-loading');
+      if(load) load.style.display = 'none';
+      if(err) err.style.display = 'block';
+    }
+
+    function initTwikoo(){
+      try{
+        var env = 'https://twikoo-hongliuicu.vercel.app';
+        if(!twikoo || typeof twikoo.init !== 'function'){
+          showError();
+          return;
+        }
+        twikoo.init({
+          envId: env,
+          el: '#twikoo',
+          path: location.pathname,
+          visitor: false
+        });
+        setTimeout(function(){
+          var container = document.getElementById('twikoo');
+          var load = container.querySelector('.twikoo-loading');
+          if(load) load.style.display = 'none';
+          if(container && container.children.length <= 1){
+            showError();
+          }
+        }, 5000);
+      }catch(e){
+        showError();
+      }
+    }
+
+    // 先尝试加载站点同源文件，减少被追踪阻止的概率；若失败再回退到 CDN
+    tryLoad('/js/twikoo.all.min.js', initTwikoo, function(){
+      // fallback to CDN (may still be blocked by tracking prevention)
+      tryLoad('https://cdn.staticfile.org/twikoo/1.6.26/twikoo.all.min.js', initTwikoo, showError);
+    });
+  })();
+</script>
+
+      </div>
+  
+</div></div><div class="nexmoe-post-right">    <div class="nexmoe-fixed">
+        <div class="nexmoe-tool">
+
+            
+
+            
+            
+
+            
+
+            <a href="#nexmoe-content" class="backtop toc-link" aria-label="Back To Top" title="top"><button class="mdui-fab mdui-ripple"><i class="nexmoefont icon-caret-top"></i></button></a>
+        </div>
+    </div>
+</div></div><div id="nexmoe-footer"><!--!--></div><div id="nexmoe-search-space"><div class="search-container"><div class="search-header"><div class="search-input-container"><input class="search-input" type="text" placeholder="搜索" onInput="sinput();"></div><a class="search-close" onclick="sclose();">×</a></div><div class="search-body"></div></div></div><div><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2058306854838448" crossorigin="anonymous"></script>
+</div></body></html>
