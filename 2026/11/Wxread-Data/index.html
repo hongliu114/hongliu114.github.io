@@ -14,7 +14,7 @@
 <meta property="og:description" content=".wxread-app {     --wx-bg: #f8f8f8;     --wx-surface: #ffffff;     --wx-surface-muted: #f0f0f0;     --wx-ink: #231f1b;     --wx-ink-secondary: #685f56;     --wx-ink-muted: #988e83;     --wx-amber:">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-30T09:33:47.000Z">
-<meta property="article:modified_time" content="2026-11-30T15:01:45.310Z">
+<meta property="article:modified_time" content="2026-12-01T09:25:22.080Z">
 <meta property="article:author" content="HongLiu">
 <meta property="article:tag" content="阅读">
 <meta property="article:tag" content="微信读书">
@@ -24,17 +24,17 @@
 <link rel="stylesheet" href="/lib/mdui_043tiny/mdui.css">
 
 
-<link rel="stylesheet" href="/lib/iconfont/iconfont.css?v=1796110713489">
+<link rel="stylesheet" href="/lib/iconfont/iconfont.css?v=1796117127497">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<link rel="stylesheet" href="/css/style.css?v=1796110713489">
+<link rel="stylesheet" href="/css/style.css?v=1796117127497">
 
 
 
 
     
-        <link rel="stylesheet" href="/custom.css?v=1796110713489">
+        <link rel="stylesheet" href="/custom.css?v=1796117127497">
     
 
 
@@ -44,7 +44,7 @@
 <script src="/lib/lax.min.js" async></script>
 
 
-<script async src="/js/app.js?v=1796110713490"></script>
+<script async src="/js/app.js?v=1796117127497"></script>
 
  
 
@@ -136,7 +136,7 @@ var _hmt = _hmt || [];
 </div>
 
 
-	<script async src="/js/search.js?v=1796110713491"></script>
+	<script async src="/js/search.js?v=1796117127497"></script>
 
 
 
@@ -377,7 +377,7 @@ var _hmt = _hmt || [];
   <article>
     
         <div class="nexmoe-post-cover absolute" style="padding-top: 45.83333333333333%;"> 
-            <img src="/image/banner_30.png" alt="微信读书实时数据" loading="lazy">
+            <img src="/image/banner_31.png" alt="微信读书实时数据" loading="lazy">
             <h1>微信读书实时数据</h1>
         </div>
     
@@ -389,8 +389,8 @@ var _hmt = _hmt || [];
             <a class="nexmoefont icon-appstore-fill -link" href="/categories/%E5%85%B6%E4%BB%96/">其他</a>
         
         
-    <a><i class="nexmoefont icon-areachart"></i>约2k字</a>
-    <a><i class="nexmoefont icon-time-circle-fill"></i>预计需要11分钟</a>
+    <a><i class="nexmoefont icon-areachart"></i>约2.5k字</a>
+    <a><i class="nexmoefont icon-time-circle-fill"></i>预计需要15分钟</a>
 
         
     </div>
@@ -522,22 +522,36 @@ var _hmt = _hmt || [];
     padding: 16px;
   }
 
-  /* 模块一：核心阅读概览 */
+  /* 模块一：核心阅读概览（邮票齿孔边沿） */
   .wxread-kpi-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .wxread-stamp-wrap {
+    filter: drop-shadow(0 1px 1.5px rgba(71, 30, 9, 0.14)) drop-shadow(0 0 0.7px rgba(172, 102, 42, 0.32));
   }
 
   .wxread-kpi-card {
     background: var(--wx-surface);
     border: none;
     aspect-ratio: 16 / 9;
-    padding: 18px 20px;
+    padding: 20px 22px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+    -webkit-mask:
+      linear-gradient(#000, #000),
+      radial-gradient(circle 4px at 7px 0px, #000 96%, transparent) top / 14px 8px repeat-x,
+      radial-gradient(circle 4px at 7px 8px, #000 96%, transparent) bottom / 14px 8px repeat-x;
+    -webkit-mask-composite: destination-out, source-over;
+    mask:
+      linear-gradient(#000, #000),
+      radial-gradient(circle 4px at 7px 0px, #000 96%, transparent) top / 14px 8px repeat-x,
+      radial-gradient(circle 4px at 7px 8px, #000 96%, transparent) bottom / 14px 8px repeat-x;
+    mask-composite: subtract, add;
   }
 
   .wxread-kpi-label {
@@ -718,7 +732,7 @@ var _hmt = _hmt || [];
     font-size: 13px;
   }
 
-  /* 模块四 & 五：3:4 竖排书卡网格（每行 3 个） */
+  /* 模块四 & 五：3:4 竖排可翻面书卡网格（每行 3 个） */
   .wxread-shelf-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -726,18 +740,51 @@ var _hmt = _hmt || [];
   }
 
   .wxread-vbook-card {
+    background: transparent;
+    border: none;
+    aspect-ratio: 3 / 4;
+    perspective: 1100px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .wxread-vbook-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wxread-vbook-card.is-flipped .wxread-vbook-inner {
+    transform: rotateY(180deg);
+  }
+
+  .wxread-vbook-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     background: var(--wx-surface);
     border: 1px solid transparent;
-    aspect-ratio: 3 / 4;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: border-color 160ms ease, transform 160ms ease;
+    transition: border-color 160ms ease;
   }
 
-  .wxread-vbook-card:hover {
+  .wxread-vbook-card:hover .wxread-vbook-face {
     border-color: var(--wx-amber);
-    transform: translateY(-1px);
+  }
+
+  .wxread-vbook-back {
+    transform: rotateY(180deg);
+    background: #fdfbf7;
+    padding: 10px 12px 10px;
+    justify-content: space-between;
   }
 
   .wxread-vbook-cover {
@@ -750,7 +797,7 @@ var _hmt = _hmt || [];
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 14px 18px 18px 14px;
+    padding: 14px 18px 14px 14px;
   }
 
   .wxread-vbook-cover img {
@@ -776,11 +823,32 @@ var _hmt = _hmt || [];
 
   .wxread-vbook-bottom {
     flex: 0 0 88px;
-    padding: 11px 12px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
     gap: 11px;
     background: var(--wx-surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 正面右下角旋转几何藏书纹衬底（高度与左下圆/方一致为 58px） */
+  .wxread-exlibris-bg {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 58px;
+    height: 58px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    color: var(--wx-amber);
+  }
+
+  .wxread-exlibris-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   /* 粗环进度条（宽度占比为之前两倍） */
@@ -789,6 +857,7 @@ var _hmt = _hmt || [];
     height: 58px;
     flex-shrink: 0;
     position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -824,11 +893,13 @@ var _hmt = _hmt || [];
     color: var(--wx-ink);
   }
 
-  /* 最近读完：透明底棕色 45 度斜线填充 + 同色文字与 #f8f8f8 外扩描边 */
+  /* 最近读完：透明底棕色 45 度斜线填充 + 深棕文字与 #f8f8f8 外扩描边 */
   .wxread-word-square {
     width: 58px;
     height: 58px;
     flex-shrink: 0;
+    position: relative;
+    z-index: 1;
     background: repeating-linear-gradient(
       45deg,
       #ac662a 0px,
@@ -863,18 +934,24 @@ var _hmt = _hmt || [];
   .wxread-vbook-info {
     flex: 1;
     min-width: 0;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    justify-content: center;
+    gap: 4px;
   }
 
   .wxread-vbook-title {
     font-size: 13.5px;
     font-weight: 600;
     color: var(--wx-ink);
-    white-space: nowrap;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    word-break: break-word;
   }
 
   .wxread-vbook-card:hover .wxread-vbook-title {
@@ -889,12 +966,133 @@ var _hmt = _hmt || [];
     text-overflow: ellipsis;
   }
 
-  .wxread-vbook-time {
-    font-size: 11.5px;
-    color: var(--wx-ink-muted);
+  /* 背面：复古图书馆借书卡 */
+  .wxread-lib-top {
+    position: relative;
+    overflow: visible;
+    z-index: 2;
+  }
+
+  .wxread-lib-exlibris-bg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 123px;
+    height: 123px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    color: var(--wx-amber);
+  }
+
+  .wxread-lib-exlibris-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .wxread-lib-head {
+    position: relative;
+    z-index: 1;
+    border-top: 2px solid var(--wx-amber);
+    border-bottom: 1px solid rgba(172, 102, 42, 0.35);
+    padding: 4px 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--wx-brown-deep);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .wxread-lib-rows {
+    position: relative;
+    z-index: 1;
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wxread-lib-row {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3.5px 0;
+    border-bottom: 1px solid rgba(172, 102, 42, 0.2);
+    font-size: 11px;
+  }
+
+  .wxread-lib-k,
+  .wxread-lib-v {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wxread-lib-k {
+    color: var(--wx-ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .wxread-lib-v {
+    color: var(--wx-brown-deep);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .wxread-lib-charts {
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wxread-lib-plot {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wxread-lib-plot svg {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+  }
+
+  .wxread-lib-track {
+    flex: 0 0 26px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wxread-lib-bars {
+    width: 100%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  .wxread-lib-bar {
+    width: 6px;
+    height: 24px;
+    flex-shrink: 0;
   }
 
   /* 模块六：最近30天阅读分类环形饼图 */
@@ -1213,18 +1411,18 @@ var _hmt = _hmt || [];
     const dayAvgHours = (Math.max(0, Number(monthly.dayAverageReadTime) || 0) / 3600).toFixed(1);
 
     document.getElementById("wxread-kpi-grid").innerHTML =
-      '<div class="wxread-kpi-card">' +
+      '<div class="wxread-stamp-wrap"><div class="wxread-kpi-card">' +
         '<div class="wxread-kpi-label">本月阅读时长</div>' +
         '<div class="wxread-kpi-value wxread-num">' + formatKpiDurationHtml(monthly.totalReadTime) + "</div>" +
-      "</div>" +
-      '<div class="wxread-kpi-card">' +
+      "</div></div>" +
+      '<div class="wxread-stamp-wrap"><div class="wxread-kpi-card">' +
         '<div class="wxread-kpi-label">日均阅读小时</div>' +
         '<div class="wxread-kpi-value wxread-num"><span class="wxread-kpi-num">' + dayAvgHours + '</span><span class="wxread-kpi-unit">小时</span></div>' +
-      "</div>" +
-      '<div class="wxread-kpi-card">' +
+      "</div></div>" +
+      '<div class="wxread-stamp-wrap"><div class="wxread-kpi-card">' +
         '<div class="wxread-kpi-label">本月读完</div>' +
         '<div class="wxread-kpi-value wxread-num"><span class="wxread-kpi-num">' + escapeHtml(monthFinishedNum) + '</span><span class="wxread-kpi-unit">本</span></div>' +
-      "</div>";
+      "</div></div>";
 
     document.getElementById("wxread-lifetime-grid").innerHTML =
       '<div class="wxread-lifetime-card">' +
@@ -1473,6 +1671,275 @@ var _hmt = _hmt || [];
     return map;
   }
 
+  function hashStr(str) {
+    let h = 2166136261;
+    const s = String(str || "book");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function buildNoteCountLookup() {
+    const map = new Map();
+    const list = dashboardData.notebooks?.books || [];
+    list.forEach(function (item) {
+      const bid = String(item.bookId || item.book?.bookId || "");
+      if (!bid) return;
+      const total = item.totalNotes || ((item.reviewCount || 0) + (item.noteCount || 0) + (item.bookmarkCount || 0));
+      map.set(bid, total);
+    });
+    return map;
+  }
+
+  function renderExLibrisSvg(book, readSec, noteCount, isBackTop) {
+    const h = hashStr(book.bookId || book.title);
+    const topCat = ((book.category || "").split("-")[0] || "").trim();
+    const words = Math.max(0, Number(book.wordCount) || 0);
+    const hours = Math.max(0, (Number(readSec) || 0) / 3600);
+    const notes = Math.max(0, Number(noteCount) || 0);
+
+    // 1. 倾斜角度从 0 度起步，范围拉大至 0° ~ 90°（阅读时长主导 + 微量书本相位）
+    const baseAngle = Math.min(90, hours * 13.5 + (hours > 0 ? (h % 11) : 0));
+    const sw = (1.1 + Math.min(0.75, hours * 0.13)).toFixed(2);
+
+    // 2. 分类决定外沿多点穿插相交的几何母版（避免相切，强调穿插轮廓）
+    let shapes = "";
+    if (topCat === "文学") {
+      shapes += '<circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>';
+      shapes += '<ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="1.05" transform="rotate(28 32 32)"/>';
+      shapes += '<ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="1.05" transform="rotate(-28 32 32)"/>';
+    } else if (topCat === "精品小说") {
+      shapes += '<rect x="13" y="13" width="38" height="38" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>';
+      shapes += '<polygon points="32,3 61,32 32,61 3,32" fill="none" stroke="currentColor" stroke-width="1.15"/>';
+      shapes += '<ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="currentColor" stroke-width="0.95" transform="rotate(-32 32 32)"/>';
+    } else if (topCat === "人物传记" || topCat === "历史") {
+      shapes += '<rect x="6" y="17" width="52" height="30" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>';
+      shapes += '<rect x="17" y="6" width="30" height="52" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>';
+      shapes += '<circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1"/>';
+    } else if (topCat === "科学技术" || topCat === "哲学宗教" || topCat === "社会文化") {
+      shapes += '<ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>';
+      shapes += '<ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="1.05" transform="rotate(60 32 32)"/>';
+      shapes += '<ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="1.05" transform="rotate(120 32 32)"/>';
+    } else {
+      shapes += '<rect x="12" y="12" width="40" height="40" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>';
+      shapes += '<rect x="12" y="12" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.05" transform="rotate(45 32 32)"/>';
+      shapes += '<ellipse cx="32" cy="32" rx="28" ry="11" fill="none" stroke="currentColor" stroke-width="0.95"/>';
+    }
+
+    // 3. 字数决定穿插与嵌套层数（1~4 档）
+    const wordTier = words >= 150000 ? 4 : words >= 80000 ? 3 : words >= 30000 ? 2 : 1;
+    if (wordTier >= 2) {
+      shapes += '<circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>';
+    }
+    if (wordTier >= 3) {
+      shapes += '<polygon points="32,12 46,32 32,52 18,32" fill="none" stroke="currentColor" stroke-width="1.05" transform="rotate(18 32 32)"/>';
+    }
+    if (wordTier >= 4) {
+      shapes += '<rect x="23" y="23" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(22 32 32)"/>';
+      shapes += '<circle cx="32" cy="32" r="2.2" fill="currentColor"/>';
+    }
+
+    // 4. 阅读时长超过阈值时叠加穿出外沿的延伸基准线
+    if (hours >= 1.5) {
+      shapes += '<line x1="2" y1="32" x2="62" y2="32" stroke="currentColor" stroke-width="0.85" opacity="0.78"/>';
+      shapes += '<line x1="32" y1="2" x2="32" y2="62" stroke="currentColor" stroke-width="0.85" opacity="0.78"/>';
+    }
+    if (hours >= 4) {
+      shapes += '<line x1="8" y1="8" x2="56" y2="56" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>';
+      shapes += '<line x1="56" y1="8" x2="8" y2="56" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>';
+    }
+
+    // 5. 笔记数量映射轨道星点（0~8 枚）
+    const dotCount = notes <= 0 ? 0 : Math.min(8, Math.max(1, Math.ceil(notes / 2)));
+    for (let i = 0; i < dotCount; i++) {
+      const rad = (i / dotCount) * Math.PI * 2 - Math.PI / 2;
+      const dx = 32 + Math.cos(rad) * 23;
+      const dy = 32 + Math.sin(rad) * 23;
+      if (i % 2 === 0) {
+        shapes += '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="2" fill="currentColor"/>';
+      } else {
+        shapes += '<rect x="' + (dx - 1.7).toFixed(1) + '" y="' + (dy - 1.7).toFixed(1) + '" width="3.4" height="3.4" fill="currentColor" transform="rotate(45 ' + dx.toFixed(1) + ' ' + dy.toFixed(1) + ')"/>';
+      }
+    }
+
+    if (isBackTop) {
+      return (
+        '<div class="wxread-lib-exlibris-bg" style="transform:translate(-50%,-50%) rotate(' + baseAngle.toFixed(1) + 'deg);">' +
+          '<svg viewBox="0 0 64 64" aria-hidden="true">' + shapes + "</svg>" +
+        "</div>"
+      );
+    }
+
+    return (
+      '<div class="wxread-exlibris-bg" style="transform:rotate(' + baseAngle.toFixed(1) + 'deg);">' +
+        '<svg viewBox="0 0 64 64" aria-hidden="true">' + shapes + "</svg>" +
+      "</div>"
+    );
+  }
+
+  function getScatterPool(timeLookup) {
+    const poolMap = new Map();
+    const all = [].concat(
+      dashboardData.shelf?.recentBooks || [],
+      dashboardData.shelf?.finishedBooks || []
+    );
+    all.forEach(function (b) {
+      const id = String(b.bookId || "");
+      if (!id) return;
+      const prev = poolMap.get(id) || {};
+      const readingTime = b.readingTime || prev.readingTime || timeLookup.get(id) || 0;
+      const wordCount = b.wordCount || prev.wordCount || 0;
+      poolMap.set(id, { bookId: id, readingTime: readingTime, wordCount: wordCount });
+    });
+    return Array.from(poolMap.values());
+  }
+
+  function renderPlanAScatter(book, pool, readSec) {
+    const S = 160;
+    const padL = 18;
+    const padR = 10;
+    const padT = 10;
+    const padB = 18;
+    const plotW = S - padL - padR;
+    const plotH = S - padT - padB;
+
+    const maxTime = Math.max(
+      3600,
+      readSec || 0,
+      Math.max.apply(null, pool.map(function (p) { return p.readingTime || 0; }).concat([0]))
+    ) * 1.1;
+
+    const curWords = Number(book.wordCount) || 0;
+    const maxWords = Math.max(
+      20000,
+      curWords,
+      Math.max.apply(null, pool.map(function (p) { return p.wordCount || 0; }).concat([0]))
+    ) * 1.1;
+
+    function toX(sec) {
+      return padL + Math.max(0, Math.min(1, (sec || 0) / maxTime)) * plotW;
+    }
+    function toY(words) {
+      return padT + (1 - Math.max(0, Math.min(1, (words || 0) / maxWords))) * plotH;
+    }
+
+    const bgDots = pool
+      .filter(function (p) { return p.bookId !== String(book.bookId) && (p.readingTime > 0 || p.wordCount > 0); })
+      .map(function (p) {
+        const px = toX(p.readingTime);
+        const py = toY(p.wordCount);
+        return (
+          '<rect x="' + (px - 2.3).toFixed(1) + '" y="' + (py - 2.3).toFixed(1) +
+          '" width="4.6" height="4.6" fill="rgba(172,102,42,0.28)" transform="rotate(45 ' +
+          px.toFixed(1) + " " + py.toFixed(1) + ')"/>'
+        );
+      })
+      .join("");
+
+    const cx = toX(readSec);
+    const cy = toY(curWords);
+
+    return (
+      '<svg viewBox="0 0 ' + S + " " + S + '">' +
+        '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (S - padB) + '" stroke="rgba(172,102,42,0.55)" stroke-width="1.1"/>' +
+        '<line x1="' + padL + '" y1="' + (S - padB) + '" x2="' + (S - padR) + '" y2="' + (S - padB) + '" stroke="rgba(172,102,42,0.55)" stroke-width="1.1"/>' +
+        '<line x1="' + padL + '" y1="' + (S - padB) + '" x2="' + (S - padR) + '" y2="' + padT + '" stroke="rgba(172,102,42,0.22)" stroke-width="0.9" stroke-dasharray="2 3"/>' +
+        '<text x="' + (padL - 4) + '" y="' + (padT + 5) + '" text-anchor="end" font-size="9" fill="#988e83">字</text>' +
+        '<text x="' + (S - padR) + '" y="' + (S - 4) + '" text-anchor="end" font-size="9" fill="#988e83">时</text>' +
+        bgDots +
+        '<line x1="' + padL + '" y1="' + cy.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="rgba(71,30,9,0.5)" stroke-width="0.9" stroke-dasharray="2 2"/>' +
+        '<line x1="' + cx.toFixed(1) + '" y1="' + (S - padB) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="rgba(71,30,9,0.5)" stroke-width="0.9" stroke-dasharray="2 2"/>' +
+        '<rect x="' + (cx - 4).toFixed(1) + '" y="' + (cy - 4).toFixed(1) + '" width="8" height="8" fill="#471e09" stroke="#fdfbf7" stroke-width="1.4" transform="rotate(45 ' + cx.toFixed(1) + " " + cy.toFixed(1) + ')"/>' +
+      "</svg>"
+    );
+  }
+
+  function getDepthColor(sec) {
+    if (!sec || sec <= 0) return "#eee6dc";
+    if (sec < 1800) return "#f3d7c3";
+    if (sec < 3600) return "#dfa47a";
+    if (sec < 7200) return "#c26e3b";
+    return "#6e2c0f";
+  }
+
+  function renderPlanC1Bars(startTs, endTs) {
+    const dailyMap = dashboardData.readdata?.annually?.dailyReadTimes || {};
+    const allDays = Object.keys(dailyMap)
+      .map(function (k) { return { ts: Number(k), sec: Number(dailyMap[k]) || 0 }; })
+      .filter(function (d) { return !Number.isNaN(d.ts) && d.ts > 0; })
+      .sort(function (a, b) { return a.ts - b.ts; });
+
+    const endDay = (endTs ? Number(endTs) : Math.floor(Date.now() / 1000)) + 86400;
+    const startDay = startTs ? Number(startTs) - 86400 : 0;
+
+    let windowDays = [];
+    if (startDay > 0) {
+      windowDays = allDays.filter(function (d) {
+        return d.ts >= startDay && d.ts <= endDay && d.sec > 0;
+      });
+    }
+    if (!windowDays.length) {
+      windowDays = allDays
+        .filter(function (d) { return d.ts <= endDay && d.sec > 0; })
+        .slice(-15);
+    }
+
+    const MAX_BARS = 15;
+    if (windowDays.length > MAX_BARS) {
+      const sampled = [];
+      for (let i = 0; i < MAX_BARS; i++) {
+        const idx = Math.min(
+          windowDays.length - 1,
+          Math.round((i * (windowDays.length - 1)) / (MAX_BARS - 1))
+        );
+        sampled.push(windowDays[idx]);
+      }
+      windowDays = sampled;
+    }
+
+    if (!windowDays.length) {
+      return '<div class="wxread-lib-bars"></div>';
+    }
+
+    return (
+      '<div class="wxread-lib-bars">' +
+        windowDays
+          .map(function (d) {
+            return (
+              '<div class="wxread-lib-bar" style="background:' + getDepthColor(d.sec) +
+              ';" title="' + formatDate(d.ts) + " · " + formatDuration(d.sec) + '"></div>'
+            );
+          })
+          .join("") +
+      "</div>"
+    );
+  }
+
+  function renderLibraryBack(book, isFinished, readSec, pool, noteCount) {
+    const startTs = book.startReadingTime || 0;
+    const endTs = isFinished ? (book.finishTime || book.readUpdateTime || 0) : (book.readUpdateTime || 0);
+    const endLabel = isFinished ? "读完时间" : "最近阅读";
+
+    return (
+      '<div class="wxread-vbook-face wxread-vbook-back">' +
+        '<div class="wxread-lib-top">' +
+          '<div class="wxread-lib-head">' + escapeHtml(book.title) + "</div>" +
+          '<div class="wxread-lib-rows">' +
+            '<div class="wxread-lib-row"><span class="wxread-lib-k">阅读时长</span><span class="wxread-lib-v wxread-num">' + formatDuration(readSec) + "</span></div>" +
+            '<div class="wxread-lib-row">' + renderExLibrisSvg(book, readSec, noteCount, true) + '<span class="wxread-lib-k">开始阅读</span><span class="wxread-lib-v wxread-num">' + formatDate(startTs) + "</span></div>" +
+            '<div class="wxread-lib-row"><span class="wxread-lib-k">' + endLabel + '</span><span class="wxread-lib-v wxread-num">' + formatDate(endTs) + "</span></div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="wxread-lib-charts">' +
+          '<div class="wxread-lib-plot">' + renderPlanAScatter(book, pool, readSec) + "</div>" +
+          '<div class="wxread-lib-track">' + renderPlanC1Bars(startTs, endTs) + "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }
+
   function renderRecentBooks() {
     const recent = (dashboardData.shelf?.recentBooks || []).slice(0, 3);
     const gridEl = document.getElementById("wxread-recent-grid");
@@ -1482,6 +1949,9 @@ var _hmt = _hmt || [];
       return;
     }
 
+    const timeLookup = buildReadingTimeLookup();
+    const noteLookup = buildNoteCountLookup();
+    const pool = getScatterPool(timeLookup);
     const radius = 20;
     const circumference = 2 * Math.PI * radius;
 
@@ -1490,28 +1960,35 @@ var _hmt = _hmt || [];
         const progress = typeof book.progress === "number" ? Math.max(0, Math.min(100, book.progress)) : 0;
         const offset = circumference * (1 - progress / 100);
         const link = getBookLink(book);
+        const readSec = book.readingTime || timeLookup.get(String(book.bookId)) || 0;
+        const noteCount = noteLookup.get(String(book.bookId)) || 0;
         const titleHtml = link
           ? '<a class="wxread-vbook-title" href="' + escapeHtml(link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(book.title) + "</a>"
           : '<div class="wxread-vbook-title">' + escapeHtml(book.title) + "</div>";
 
         return (
-          '<div class="wxread-vbook-card">' +
-            renderVerticalCover(book.cover, book.title) +
-            '<div class="wxread-vbook-bottom">' +
-              '<div class="wxread-ring-wrap" title="阅读进度 ' + progress + '%">' +
-                '<svg class="wxread-ring-svg" viewBox="0 0 58 58">' +
-                  '<circle class="wxread-ring-track" cx="29" cy="29" r="' + radius + '"></circle>' +
-                  '<circle class="wxread-ring-fill" cx="29" cy="29" r="' + radius +
-                    '" stroke-dasharray="' + circumference.toFixed(2) +
-                    '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>' +
-                "</svg>" +
-                '<div class="wxread-ring-label wxread-num">' + progress + "%</div>" +
+          '<div class="wxread-vbook-card" data-flippable="1">' +
+            '<div class="wxread-vbook-inner">' +
+              '<div class="wxread-vbook-face wxread-vbook-front">' +
+                renderVerticalCover(book.cover, book.title) +
+                '<div class="wxread-vbook-bottom">' +
+                  renderExLibrisSvg(book, readSec, noteCount) +
+                  '<div class="wxread-ring-wrap" title="阅读进度 ' + progress + '%">' +
+                    '<svg class="wxread-ring-svg" viewBox="0 0 58 58">' +
+                      '<circle class="wxread-ring-track" cx="29" cy="29" r="' + radius + '"></circle>' +
+                      '<circle class="wxread-ring-fill" cx="29" cy="29" r="' + radius +
+                        '" stroke-dasharray="' + circumference.toFixed(2) +
+                        '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>' +
+                    "</svg>" +
+                    '<div class="wxread-ring-label wxread-num">' + progress + "%</div>" +
+                  "</div>" +
+                  '<div class="wxread-vbook-info">' +
+                    titleHtml +
+                    '<div class="wxread-vbook-author">' + escapeHtml(book.author || "未知作者") + "</div>" +
+                  "</div>" +
+                "</div>" +
               "</div>" +
-              '<div class="wxread-vbook-info">' +
-                titleHtml +
-                '<div class="wxread-vbook-author">' + escapeHtml(book.author || "未知作者") + "</div>" +
-                '<div class="wxread-vbook-time wxread-num">' + formatDuration(book.readingTime) + "</div>" +
-              "</div>" +
+              renderLibraryBack(book, false, readSec, pool, noteCount) +
             "</div>" +
           "</div>"
         );
@@ -1522,6 +1999,8 @@ var _hmt = _hmt || [];
   function renderFinishedBooks() {
     const shelf = dashboardData.shelf || {};
     const timeLookup = buildReadingTimeLookup();
+    const noteLookup = buildNoteCountLookup();
+    const pool = getScatterPool(timeLookup);
 
     let finished = Array.isArray(shelf.finishedBooks) && shelf.finishedBooks.length
       ? shelf.finishedBooks.slice(0, 6)
@@ -1545,21 +2024,26 @@ var _hmt = _hmt || [];
 
         const wordInfo = formatSquareWordCount(book.wordCount);
         const readSec = book.readingTime || timeLookup.get(String(book.bookId)) || 0;
-        const timeText = readSec > 0 ? formatDuration(readSec) : "已读完";
+        const noteCount = noteLookup.get(String(book.bookId)) || 0;
 
         return (
-          '<div class="wxread-vbook-card">' +
-            renderVerticalCover(book.cover, book.title) +
-            '<div class="wxread-vbook-bottom">' +
-              '<div class="wxread-word-square">' +
-                '<div class="wxread-word-square-line wxread-num">' + escapeHtml(wordInfo.num) + "</div>" +
-                '<div class="wxread-word-square-line">' + escapeHtml(wordInfo.unit) + "</div>" +
+          '<div class="wxread-vbook-card" data-flippable="1">' +
+            '<div class="wxread-vbook-inner">' +
+              '<div class="wxread-vbook-face wxread-vbook-front">' +
+                renderVerticalCover(book.cover, book.title) +
+                '<div class="wxread-vbook-bottom">' +
+                  renderExLibrisSvg(book, readSec, noteCount) +
+                  '<div class="wxread-word-square">' +
+                    '<div class="wxread-word-square-line wxread-num">' + escapeHtml(wordInfo.num) + "</div>" +
+                    '<div class="wxread-word-square-line">' + escapeHtml(wordInfo.unit) + "</div>" +
+                  "</div>" +
+                  '<div class="wxread-vbook-info">' +
+                    titleHtml +
+                    '<div class="wxread-vbook-author">' + escapeHtml(book.author || "未知作者") + "</div>" +
+                  "</div>" +
+                "</div>" +
               "</div>" +
-              '<div class="wxread-vbook-info">' +
-                titleHtml +
-                '<div class="wxread-vbook-author">' + escapeHtml(book.author || "未知作者") + "</div>" +
-                '<div class="wxread-vbook-time wxread-num">' + escapeHtml(timeText) + "</div>" +
-              "</div>" +
+              renderLibraryBack(book, true, readSec, pool, noteCount) +
             "</div>" +
           "</div>"
         );
@@ -1778,6 +2262,14 @@ var _hmt = _hmt || [];
     }
   }
 
+  bodyEl.addEventListener("click", function (e) {
+    if (e.target && e.target.closest("a")) return;
+    const card = e.target && e.target.closest(".wxread-vbook-card[data-flippable]");
+    if (card) {
+      card.classList.toggle("is-flipped");
+    }
+  });
+
   bodyEl.addEventListener("error", function (e) {
     const target = e.target;
     if (target && target.tagName === "IMG" && target.hasAttribute("data-fallback")) {
@@ -1793,6 +2285,9 @@ var _hmt = _hmt || [];
 })();
 </script>
 
+
+<hr>
+<p>页面版本-V1<br>更新于-2026-12-01<br>主力AI工具-Gemini 4 Neon</p>
 
     
   </article>
@@ -1810,7 +2305,7 @@ var _hmt = _hmt || [];
 </div>
   
   
-    <script async src="/js/copy-codeblock.js?v=1796110713406"></script>
+    <script async src="/js/copy-codeblock.js?v=1796117127385"></script>
   
 
   
