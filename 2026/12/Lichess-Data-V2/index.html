@@ -1,0 +1,2396 @@
+<!doctype html>
+<html lang="zh"><head>
+<title>Lichess实时数据显示V2 - HongLiu的小站</title>
+<meta charset="UTF-8">
+<meta name="keywords" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+
+<link rel="shortcut icon" href="/image/avator_1.jpg" type="image/x-icon" />
+<meta name="description" content=".lc-app {     --lc-canvas: #9eb0a2;     --lc-obsidian: #08090B;     --lc-obsidian-2: #0F1115;     --lc-obsidian-3: #16191F;     --lc-border: #22262E;     --lc-border-strong: #323842;      --lc">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lichess实时数据显示V2">
+<meta property="og:url" content="https://hongliu.icu/2026/12/Lichess-Data-V2/index.html">
+<meta property="og:site_name" content="HongLiu的小站">
+<meta property="og:description" content=".lc-app {     --lc-canvas: #9eb0a2;     --lc-obsidian: #08090B;     --lc-obsidian-2: #0F1115;     --lc-obsidian-3: #16191F;     --lc-border: #22262E;     --lc-border-strong: #323842;      --lc">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-02T07:17:04.000Z">
+<meta property="article:modified_time" content="2026-12-02T13:36:08.511Z">
+<meta property="article:author" content="HongLiu">
+<meta property="article:tag" content="国际象棋">
+<meta name="twitter:card" content="summary">
+
+<link rel="stylesheet" href="/lib/fancybox/fancybox.css">
+<link rel="stylesheet" href="/lib/mdui_043tiny/mdui.css">
+
+
+<link rel="stylesheet" href="/lib/iconfont/iconfont.css?v=1796219326569">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="/css/style.css?v=1796219326569">
+
+
+
+
+    
+        <link rel="stylesheet" href="/custom.css?v=1796219326569">
+    
+
+
+
+<script src="/lib/mdui_043tiny/mdui.js" async></script>
+<script src="/lib/fancybox/fancybox.umd.js" async></script>
+<script src="/lib/lax.min.js" async></script>
+
+
+<script async src="/js/app.js?v=1796219326569"></script>
+
+ 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?ee747b5c2e5f5223579bf6411c469fb6";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script defer src="https://umami.hongliu.icu/style.css" data-website-id="f89e7e02-e140-4e0b-87bc-99ab9b33505c"></script>
+
+
+<link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/rss.xml" title="HongLiu的小站" type="application/atom+xml">
+</head><body class="nexmoe mdui-drawer-body-left"><div id="nexmoe-background"><div class="nexmoe-bg" style="background-image: url(/image/banner_2.png)"></div><div class="mdui-appbar mdui-shadow-0"><div class="mdui-toolbar"><a class="mdui-btn mdui-btn-icon mdui-ripple" mdui-drawer="{target: &#039;#drawer&#039;, swipe: true}" title="menu"><i class="mdui-icon nexmoefont icon-menu"></i></a><div class="mdui-toolbar-spacer"></div><a class="mdui-btn mdui-btn-icon" href="/" title="HongLiu"><img src="/image/avator_1.jpg" alt="HongLiu"></a></div></div></div><div id="nexmoe-header"><div class="nexmoe-drawer mdui-drawer" id="drawer">
+    <div class="nexmoe-avatar mdui-ripple">
+        <a href="/" title="HongLiu">
+            <img src="/image/avator_1.jpg" alt="HongLiu" alt="HongLiu">
+        </a>
+    </div>
+    <div class="nexmoe-count">
+        <div><span>文章</span>45</div>
+        <div><span>标签</span>42</div>
+        <div><span>分类</span>9</div>
+    </div>
+    <div class="nexmoe-list mdui-list" mdui-collapse="{accordion: true}">
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/" title="首页">
+            <i class="mdui-list-item-icon nexmoefont icon-home"></i>
+            <div class="mdui-list-item-content">
+                首页
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/archive" title="文章归档">
+            <i class="mdui-list-item-icon nexmoefont icon-container"></i>
+            <div class="mdui-list-item-content">
+                文章归档
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/PY.html" title="友情链接">
+            <i class="mdui-list-item-icon nexmoefont icon-unorderedlist"></i>
+            <div class="mdui-list-item-content">
+                友情链接
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/about" title="关于">
+            <i class="mdui-list-item-icon nexmoefont icon-info-circle"></i>
+            <div class="mdui-list-item-content">
+                关于
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" target="_blank" rel="noopener" href="https://www.travellings.cn/plain.html" title="开往">
+            <i class="mdui-list-item-icon nexmoefont fa-solid fa-train-subway"></i>
+            <div class="mdui-list-item-content">
+                开往
+            </div>
+        </a>
+        
+    </div>
+    
+    
+        
+        <div class="nexmoe-widget-wrap">
+    <div class="nexmoe-widget nexmoe-search">
+        
+            <form id="search_form">
+                <label><input class="st-default-search-input" id="search_value" name="q" type="search" placeholder="搜索" style="
+                    font-size: 15px !important;
+                    height: 56px !important;
+                    background-image: none;
+                "></label>
+            </form>
+         
+    </div>
+</div>
+
+
+	<script async src="/js/search.js?v=1796219326570"></script>
+
+
+
+    
+        
+        <div class="nexmoe-widget-wrap">
+	<div class="nexmoe-widget nexmoe-social">
+		<a
+			class="mdui-ripple"
+			href="https://qm.qq.com/q/BqxvpkC1fG"
+			target="_blank"
+			mdui-tooltip="{content: 'QQ'}"
+			style="
+				color: rgb(249, 174, 8);
+				background-color: rgba(249, 174, 8, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-QQ"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://space.bilibili.com/412489247"
+			target="_blank"
+			mdui-tooltip="{content: '哔哩哔哩'}"
+			style="
+				color: rgb(231, 106, 141);
+				background-color: rgba(231, 106, 141, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-bilibili"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://github.com/hongliu114"
+			target="_blank"
+			mdui-tooltip="{content: 'GitHub'}"
+			style="
+				color: rgb(25, 23, 23);
+				background-color: rgba(25, 23, 23, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-github"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://www.zhihu.com/people/dai-fu-dian-de-fan-zhi-zi"
+			target="_blank"
+			mdui-tooltip="{content: '知乎'}"
+			style="
+				color: rgb(30, 136, 229);
+				background-color: rgba(30, 136, 229, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-zhihu"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="/rss.xml"
+			target="_blank"
+			mdui-tooltip="{content: 'RSS'}"
+			style="
+				color: rgb(247, 132, 34);
+				background-color: rgba(247, 132, 34, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-rss"
+			></i> </a
+		>
+	</div>
+</div>
+
+    
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <h3 class="nexmoe-widget-title">文章分类</h3>
+    <div class="nexmoe-widget">
+
+      <ul class="category-list">
+
+        
+
+
+        
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/其他/">其他</a>
+          <span class="category-list-count">4</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/半月刊/">半月刊</a>
+          <span class="category-list-count">11</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/国象/">国象</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/手工教程/">手工教程</a>
+          <span class="category-list-count">1</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/技术文档/">技术文档</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/探索日记/">探索日记</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/日常/">日常</a>
+          <span class="category-list-count">6</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/杂谈/">杂谈</a>
+          <span class="category-list-count">7</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/知识笔记/">知识笔记</a>
+          <span class="category-list-count">10</span>
+        </li>
+
+        
+      </ul>
+
+    </div>
+  </div>
+
+
+    
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <div id="randomtagcloud" class="nexmoe-widget tagcloud nexmoe-rainbow">
+      <a href="/tags/HAM/" style="font-size: 11.25px;">HAM</a> <a href="/tags/RM/" style="font-size: 16.25px;">RM</a> <a href="/tags/%E4%B9%A6%E7%B1%8D/" style="font-size: 13.75px;">书籍</a> <a href="/tags/%E4%BF%9D%E7%A0%94/" style="font-size: 10px;">保研</a> <a href="/tags/%E5%8A%A8%E6%BC%AB/" style="font-size: 10px;">动漫</a> <a href="/tags/%E5%8C%97%E4%BA%AC/" style="font-size: 10px;">北京</a> <a href="/tags/%E5%9B%9E%E5%BF%86/" style="font-size: 10px;">回忆</a> <a href="/tags/%E5%9B%BD%E9%99%85%E8%B1%A1%E6%A3%8B/" style="font-size: 11.25px;">国际象棋</a> <a href="/tags/%E5%A4%8D%E5%8F%98/" style="font-size: 10px;">复变</a> <a href="/tags/%E5%A4%AA%E7%A9%BA/" style="font-size: 10px;">太空</a> <a href="/tags/%E5%BC%80%E6%BA%90/" style="font-size: 10px;">开源</a> <a href="/tags/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">微信读书</a> <a href="/tags/%E6%89%8B%E5%B7%A5/" style="font-size: 10px;">手工</a> <a href="/tags/%E6%8E%A7%E5%88%B6/" style="font-size: 10px;">控制</a> <a href="/tags/%E6%95%99%E7%A8%8B/" style="font-size: 11.25px;">教程</a> <a href="/tags/%E6%95%B0%E5%AD%A6/" style="font-size: 10px;">数学</a> <a href="/tags/%E6%95%B0%E7%94%B5/" style="font-size: 10px;">数电</a> <a href="/tags/%E6%96%B0%E5%B9%B4/" style="font-size: 11.25px;">新年</a> <a href="/tags/%E6%97%A5%E5%BF%97/" style="font-size: 15px;">日志</a> <a href="/tags/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F/" style="font-size: 10px;">明日方舟</a> <a href="/tags/%E6%98%A5%E5%A4%A9/" style="font-size: 11.25px;">春天</a> <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" style="font-size: 10px;">服务器</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" style="font-size: 12.5px;">机器人</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/" style="font-size: 10px;">机器人学</a> <a href="/tags/%E6%9D%82%E8%B0%88/" style="font-size: 18.75px;">杂谈</a> <a href="/tags/%E6%A8%A1%E7%94%B5/" style="font-size: 10px;">模电</a> <a href="/tags/%E6%B7%B1%E5%9C%B3/" style="font-size: 11.25px;">深圳</a> <a href="/tags/%E6%BD%AE%E5%B7%9E/" style="font-size: 10px;">潮州</a> <a href="/tags/%E7%94%9F%E6%B4%BB/" style="font-size: 20px;">生活</a> <a href="/tags/%E7%94%B5%E5%AD%90/" style="font-size: 15px;">电子</a> <a href="/tags/%E7%94%B5%E5%BD%B1/" style="font-size: 11.25px;">电影</a> <a href="/tags/%E7%94%B5%E8%B5%9B/" style="font-size: 10px;">电赛</a> <a href="/tags/%E7%A1%AC%E4%BB%B6/" style="font-size: 12.5px;">硬件</a> <a href="/tags/%E7%A7%8B%E5%A4%A9/" style="font-size: 12.5px;">秋天</a> <a href="/tags/%E7%AC%94%E8%AE%B0/" style="font-size: 17.5px;">笔记</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 11.25px;">网站</a> <a href="/tags/%E8%A5%BF%E5%AE%89/" style="font-size: 17.5px;">西安</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA/" style="font-size: 12.5px;">计算机</a> <a href="/tags/%E8%AF%97/" style="font-size: 10px;">诗</a> <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" style="font-size: 11.25px;">读书笔记</a> <a href="/tags/%E9%87%8D%E5%BA%86/" style="font-size: 10px;">重庆</a> <a href="/tags/%E9%98%85%E8%AF%BB/" style="font-size: 10px;">阅读</a>
+    </div>
+    
+      <script>
+        var maxTagcloud = parseInt(17);
+        var tags_length = parseInt(42);
+        var tags_arr = [];
+        for(var i = 0; i < tags_length; i++){
+          tags_arr.push(i);
+        }
+        tags_arr.sort(function (l, r) {
+          return Math.random() > 0.5 ? -1 : 1;
+        });
+        tags_arr = tags_arr.slice(0, maxTagcloud < tags_length ? tags_length - maxTagcloud : 0);
+        for(var tag_i = 0; tag_i < tags_arr.length; tag_i++){
+          document.getElementById("randomtagcloud").children[tags_arr[tag_i]].style.display = 'none';
+        }
+      </script>
+    
+  </div>
+
+    
+        
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <h3 class="nexmoe-widget-title">文章归档</h3>
+    <div class="nexmoe-widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/10/">十月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/09/">九月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">六月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">四月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/03/">三月 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/02/">二月 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/09/">九月 2025</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/08/">八月 2025</a><span class="archive-list-count">8</span></li></ul>
+    </div>
+  </div>
+
+
+
+    
+        
+        
+        
+   
+    <div class="nexmoe-copyright">
+        &copy; 2026 HongLiu
+        Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
+        & <a href="https://github.com/theme-nexmoe/hexo-theme-nexmoe" target="_blank">Nexmoe</a>
+        <div id="site-runtime" style="font-size:14px;color:#666;padding:8px;border-radius:6px;">
+  本站已运行: <span id="runtime-text">计算中...</span>
+</div>
+<script>
+  function updateRuntime() {
+    const siteLaunchDate = new Date('2025-08-15T01:25:00'); // 替换为您的建站时间
+    const now = new Date();
+    const diff = now - siteLaunchDate;
+
+    const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24) % 365);
+    const hours = Math.floor(diff / (1000 * 60 * 60) % 24);
+    const minutes = Math.floor(diff / (1000 * 60) % 60);
+    const seconds = Math.floor(diff / 1000 % 60);
+
+    let text = "";
+    if (years > 0) text += `${years} 年 `;
+    text += `${days} 天 ${hours} 小时 ${minutes} 分 ${seconds} 秒`;
+    
+    document.getElementById('runtime-text').innerText = text;
+  }
+  // 初始加载立即执行
+  updateRuntime();
+  // 每秒更新一次
+  setInterval(updateRuntime, 1000);
+</script>
+
+    </div>
+</div><!-- .nexmoe-drawer --></div><div id="nexmoe-content"><div class="nexmoe-primary"><div class="nexmoe-post">
+  <article>
+    
+        <div class="nexmoe-post-cover absolute" style="padding-top: 45.83333333333333%;"> 
+            <img src="/image/banner_32.png" alt="Lichess实时数据显示V2" loading="lazy">
+            <h1>Lichess实时数据显示V2</h1>
+        </div>
+    
+    
+    <div class="nexmoe-post-meta">
+    <div class="nexmoe-rainbow">
+        <a class="nexmoefont icon-calendar-fill">2026年12月02日</a>
+        
+            <a class="nexmoefont icon-appstore-fill -link" href="/categories/%E5%9B%BD%E8%B1%A1/">国象</a>
+        
+        
+    <a><i class="nexmoefont icon-areachart"></i>约5.3k字</a>
+    <a><i class="nexmoefont icon-time-circle-fill"></i>预计需要31分钟</a>
+
+        
+    </div>
+    
+    
+    
+    
+    
+</div>
+
+    
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  .lc-app {
+    --lc-canvas: #9eb0a2;
+    --lc-obsidian: #08090B;
+    --lc-obsidian-2: #0F1115;
+    --lc-obsidian-3: #16191F;
+    --lc-border: #22262E;
+    --lc-border-strong: #323842;
+
+    --lc-ivory: #F4F1EA;
+    --lc-ivory-pure: #FAF8F3;
+    --lc-ivory-soft: #CFCBC2;
+    --lc-ivory-muted: #86847D;
+    --lc-ivory-dim: #555450;
+
+    --lc-accent: #39c874;
+    --lc-accent-ink: #178646;
+    --lc-loss: #e43c3e;
+
+    --lc-font-display: 'Barlow Condensed', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+    --lc-font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    --lc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    max-width: 920px;
+    margin: 12px auto 28px;
+    padding: 24px;
+    background: var(--lc-canvas);
+    color: var(--lc-ivory);
+    font-family: var(--lc-font-sans);
+    line-height: 1.5;
+    box-sizing: border-box;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .lc-app *,
+  .lc-app *::before,
+  .lc-app *::after {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+  }
+
+  .lc-app a {
+    color: inherit;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  .lc-app img {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: block;
+  }
+
+  /* ================= 1:1 正方形单侧棋盘格饰条 ================= */
+  .lc-edge-left,
+  .lc-edge-right {
+    position: relative;
+  }
+
+  .lc-checker-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: grid;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .lc-edge-left > .lc-checker-spine {
+    left: 0;
+  }
+
+  .lc-edge-right > .lc-checker-spine {
+    right: 0;
+  }
+
+  .lc-checker-spine span.w { background: var(--lc-ivory); }
+  .lc-checker-spine span.b { background: var(--lc-obsidian); }
+
+  /* ================= 加载 / 错误态 ================= */
+  .lc-status {
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--lc-obsidian-2);
+    border: none;
+    color: var(--lc-ivory-muted);
+    font-family: var(--lc-font-mono);
+    font-size: 13px;
+  }
+
+  .lc-status.is-error {
+    color: var(--lc-loss);
+  }
+
+  /* ================= 顶部建筑感 Hero ================= */
+  .lc-hero {
+    background: var(--lc-obsidian-2);
+    border: none;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+
+  .lc-hero-inner {
+    padding: 24px 26px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .lc-hero-left {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .lc-hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+  }
+
+  .lc-hero-logo-bg {
+    position: absolute;
+    top: -24px;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: calc(100% + 48px);
+    width: auto;
+    aspect-ratio: 1 / 1;
+    background-image: url('/image/Lichess-Data/lichess_logo2.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: grayscale(1) invert(1) brightness(0.72);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .lc-eyebrow {
+    font-family: var(--lc-font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lc-ivory-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .lc-brand-mark {
+    width: 14px;
+    height: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    border: 1px solid var(--lc-ivory);
+    flex-shrink: 0;
+  }
+
+  .lc-brand-mark span:nth-child(1),
+  .lc-brand-mark span:nth-child(4) { background: var(--lc-ivory); }
+  .lc-brand-mark span:nth-child(2) { background: var(--lc-obsidian); }
+  .lc-brand-mark span:nth-child(3) { background: var(--lc-accent); }
+
+  .lc-hero-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .lc-hero-title {
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+    font-size: clamp(34px, 4.5vw, 50px);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--lc-ivory-pure);
+  }
+
+  .lc-hero-flag {
+    font-family: var(--lc-font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lc-ivory-soft);
+    padding: 2px 7px;
+    border: 1px solid var(--lc-border-strong);
+  }
+
+  .lc-hero-cta {
+    position: relative;
+    z-index: 1;
+    font-family: var(--lc-font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border: none;
+    border-left: 1.5px solid var(--lc-accent);
+    border-right: 1.5px solid var(--lc-accent);
+    background: rgba(15, 17, 21, 0.55);
+    color: var(--lc-accent) !important;
+    transition: background 0.15s ease, color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lc-hero-cta:hover {
+    background: var(--lc-accent);
+    color: var(--lc-obsidian) !important;
+  }
+
+  /* ================= 通用章节外壳 ================= */
+  .lc-section {
+    background: var(--lc-obsidian-2);
+    border: none;
+    margin-bottom: 22px;
+  }
+
+  .lc-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .lc-section-inner {
+    padding: 22px 24px 24px;
+  }
+
+  .lc-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--lc-border);
+    flex-wrap: wrap;
+  }
+
+  .lc-section-title {
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--lc-ivory);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .lc-section-num {
+    color: var(--lc-accent);
+    font-size: 15px;
+    font-family: var(--lc-font-mono);
+    font-weight: 600;
+  }
+
+  .lc-section-cn {
+    font-family: var(--lc-font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--lc-ivory-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ================= 黑白交错棋盘指标网格 ================= */
+  .lc-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: none;
+  }
+
+  .lc-metric-tile {
+    padding: 16px 18px;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 92px;
+    position: relative;
+  }
+
+  .lc-metric-tile.dark {
+    background: var(--lc-obsidian);
+    color: var(--lc-ivory);
+  }
+
+  .lc-metric-tile.light {
+    background: var(--lc-ivory);
+    color: var(--lc-obsidian);
+  }
+
+  .lc-metric-label {
+    font-family: var(--lc-font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.64;
+    margin-bottom: 8px;
+  }
+
+  .lc-metric-value {
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .lc-metric-value.sm {
+    font-size: 20px;
+    font-family: var(--lc-font-mono);
+    font-weight: 600;
+  }
+
+  .lc-metric-tile.dark .lc-metric-value.accent { color: var(--lc-accent); }
+  .lc-metric-tile.light .lc-metric-value.accent { color: var(--lc-accent-ink); }
+  .lc-metric-tile.dark .lc-metric-value.loss,
+  .lc-metric-tile.light .lc-metric-value.loss { color: var(--lc-loss); }
+
+  .lc-metric-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--lc-accent) !important;
+    padding-bottom: 2px;
+    width: fit-content;
+  }
+
+  .lc-metric-tile.dark .lc-metric-link:hover { color: var(--lc-accent); }
+  .lc-metric-tile.light .lc-metric-link:hover { color: var(--lc-accent-ink); }
+
+  /* 右上角 2×3 棋盘格角标（绿 / 红） */
+  .lc-corner-checker {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 6px);
+    grid-template-rows: repeat(2, 6px);
+    pointer-events: none;
+  }
+
+  .lc-corner-checker span {
+    width: 6px;
+    height: 6px;
+    display: block;
+  }
+
+  .lc-corner-checker.is-green span.on { background: var(--lc-accent); }
+  .lc-corner-checker.is-red span.on { background: var(--lc-loss); }
+  .lc-corner-checker span.off { background: transparent; }
+
+  /* 胜/和/负比例细条 */
+  .lc-wdl-strip {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--lc-border);
+  }
+
+  .lc-wdl-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    color: var(--lc-ivory-muted);
+    margin-bottom: 7px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .lc-wdl-track {
+    display: flex;
+    height: 6px;
+    background: var(--lc-obsidian);
+    border: none;
+  }
+
+  .lc-wdl-w { background: var(--lc-accent); }
+  .lc-wdl-d { background: var(--lc-ivory); }
+  .lc-wdl-l { background: #5a272a; }
+
+  /* ================= 三列等级分卡片（黑 / 白 / 黑 + 2x12 棋盘格） ================= */
+  .lc-ratings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .lc-rating-card {
+    border: none;
+    background: var(--lc-obsidian);
+    color: var(--lc-ivory);
+  }
+
+  .lc-rating-card.ivory-card {
+    background: var(--lc-ivory);
+    color: var(--lc-obsidian);
+    border: none;
+  }
+
+  .lc-rating-body {
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .lc-rc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .lc-rc-name {
+    font-family: var(--lc-font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+
+  .lc-rc-prog {
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border: 1px solid var(--lc-border-strong);
+  }
+
+  .lc-rc-prog.pos {
+    border-color: var(--lc-accent);
+    color: var(--lc-accent);
+  }
+
+  .lc-rating-card.ivory-card .lc-rc-prog {
+    border-color: rgba(8, 9, 11, 0.24);
+    color: var(--lc-obsidian);
+  }
+
+  .lc-rating-card.ivory-card .lc-rc-prog.pos {
+    border-color: var(--lc-accent-ink);
+    color: var(--lc-accent-ink);
+  }
+
+  .lc-rc-val {
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+    font-size: 46px;
+    line-height: 0.96;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
+  }
+
+  .lc-rc-val.accent { color: var(--lc-accent); }
+
+  .lc-rc-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(134, 132, 125, 0.24);
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    opacity: 0.78;
+  }
+
+  /* ================= 等级分历史折线图 ================= */
+  .lc-chart-legend {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    color: var(--lc-ivory-muted);
+    flex-wrap: wrap;
+  }
+
+  .lc-swatch {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .lc-chart-wrap {
+    position: relative;
+    height: 260px;
+    width: 100%;
+  }
+
+  /* ================= 最近对局（三段式 + 右侧棋盘格饰条） ================= */
+  .lc-games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lc-game-card {
+    background: var(--lc-obsidian);
+    border: none;
+    display: grid;
+    grid-template-columns: 58px 1fr 116px;
+    align-items: stretch;
+  }
+
+  .lc-gc-res {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-right: 1px solid var(--lc-border);
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+  }
+
+  .lc-gc-res.win {
+    background: var(--lc-obsidian-2);
+    color: var(--lc-accent);
+    border-left: 2px solid var(--lc-accent);
+  }
+
+  .lc-gc-res.draw {
+    background: var(--lc-ivory);
+    color: var(--lc-obsidian);
+  }
+
+  .lc-gc-res.loss {
+    background: var(--lc-obsidian-2);
+    color: var(--lc-loss);
+    border-left: 2px solid var(--lc-loss);
+  }
+
+  .lc-gc-res-num {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .lc-gc-res-txt {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .lc-gc-info {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .lc-gc-players {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--lc-font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--lc-ivory);
+  }
+
+  .lc-sq-ind {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .lc-sq-ind.w { background: var(--lc-ivory); }
+  .lc-sq-ind.b { background: var(--lc-obsidian); border: 1px solid var(--lc-border-strong); }
+
+  .lc-gc-elo {
+    font-family: var(--lc-font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--lc-ivory-muted);
+  }
+
+  .lc-gc-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--lc-font-mono);
+    font-size: 11.5px;
+    color: var(--lc-ivory-muted);
+  }
+
+  .lc-gc-diff.pos { color: var(--lc-accent); font-weight: 600; }
+  .lc-gc-diff.neg { color: var(--lc-loss); font-weight: 600; }
+
+  .lc-gc-link {
+    font-family: var(--lc-font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lc-ivory-soft) !important;
+    width: fit-content;
+    border-bottom: 1px solid var(--lc-border-strong) !important;
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .lc-gc-link:hover {
+    color: var(--lc-accent) !important;
+    border-color: var(--lc-accent) !important;
+  }
+
+  .lc-gc-board {
+    width: 116px;
+    height: 116px;
+    border-left: 1px solid var(--lc-border);
+    overflow: hidden;
+    background: var(--lc-obsidian-2);
+  }
+
+  .lc-gc-board img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  /* ================= 06 常用开局（左白 | 中棋盘格 | 右黑） ================= */
+  .lc-openings-shell {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+  }
+
+  .lc-op-col {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .lc-op-col.white-col {
+    background: var(--lc-ivory);
+    color: var(--lc-obsidian);
+  }
+
+  .lc-op-col.black-col {
+    background: var(--lc-obsidian);
+    color: var(--lc-ivory);
+  }
+
+  .lc-op-divider {
+    display: grid;
+    overflow: hidden;
+    pointer-events: none;
+    align-self: stretch;
+  }
+
+  .lc-op-divider span.w { background: var(--lc-ivory); }
+  .lc-op-divider span.b { background: var(--lc-obsidian); }
+
+  .lc-op-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(134, 132, 125, 0.28);
+    font-family: var(--lc-font-display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .lc-op-col-sub {
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.65;
+  }
+
+  .lc-op-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lc-op-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lc-op-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lc-op-name-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .lc-op-eco {
+    font-family: var(--lc-font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 5px;
+    flex-shrink: 0;
+  }
+
+  .lc-op-col.white-col .lc-op-eco {
+    background: var(--lc-obsidian);
+    color: var(--lc-ivory);
+  }
+
+  .lc-op-col.black-col .lc-op-eco {
+    background: var(--lc-ivory);
+    color: var(--lc-obsidian);
+  }
+
+  .lc-op-name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lc-op-stat {
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    opacity: 0.82;
+  }
+
+  .lc-op-bar {
+    display: flex;
+    height: 4px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .lc-op-col.white-col .lc-op-bar { background: rgba(8, 9, 11, 0.12); }
+  .lc-op-col.black-col .lc-op-bar { background: rgba(244, 241, 234, 0.12); }
+
+  .lc-op-bar-w { background: var(--lc-accent); }
+  .lc-op-col.white-col .lc-op-bar-w { background: var(--lc-accent-ink); }
+  .lc-op-bar-d { background: #86847D; }
+  .lc-op-bar-l { background: var(--lc-loss); }
+
+  /* 06 卡片下方（卡片外）：执白 / 执黑总胜率条，宽度严格对齐卡内小胜率条 */
+  .lc-op-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr var(--lc-op-div-w, 52px) 1fr;
+    align-items: start;
+    margin-top: 14px;
+  }
+
+  .lc-op-summary-cell {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lc-op-summary-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    color: var(--lc-ivory-muted);
+  }
+
+  .lc-op-summary-val {
+    font-weight: 600;
+    color: var(--lc-ivory);
+  }
+
+  .lc-op-summary-bar {
+    display: flex;
+    height: 4px;
+    width: 100%;
+    background: rgba(244, 241, 234, 0.12);
+    overflow: hidden;
+  }
+
+  /* ================= 07 对局活跃矩阵（7B：左 45°菱形矩阵 3px紧凑间距 | 右 宽敞 6时段胜率） ================= */
+  .lc-activity-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .lc-matrix-head,
+  .lc-matrix-row {
+    display: grid;
+    grid-template-columns: 48px repeat(7, 30px);
+    align-items: center;
+    gap: 0;
+  }
+
+  .lc-matrix-head {
+    margin-bottom: 6px;
+    font-family: var(--lc-font-mono);
+    font-size: 10px;
+    color: var(--lc-ivory-muted);
+    text-align: center;
+  }
+
+  .lc-matrix-row {
+    height: 30px;
+  }
+
+  .lc-matrix-slot {
+    font-family: var(--lc-font-mono);
+    font-size: 10.5px;
+    color: var(--lc-ivory-muted);
+    text-align: left;
+    padding-right: 6px;
+  }
+
+  .lc-diamond-cell {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lc-diamond {
+    width: 19px;
+    height: 19px;
+    transform: rotate(45deg);
+    cursor: default;
+    transition: transform 120ms ease, outline-color 120ms ease;
+  }
+
+  .lc-diamond:hover {
+    transform: rotate(45deg) scale(1.12);
+    outline: 1.5px solid var(--lc-accent);
+    outline-offset: 1px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .lc-diamond[data-lv="0"] { background: #1F242C; }
+  .lc-diamond[data-lv="1"] { background: #4A5056; }
+  .lc-diamond[data-lv="2"] { background: #7E8280; }
+  .lc-diamond[data-lv="3"] { background: #B9B8B2; }
+  .lc-diamond[data-lv="4"] { background: #F4F1EA; }
+
+  .lc-matrix-legend {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    font-family: var(--lc-font-mono);
+    font-size: 10px;
+    color: var(--lc-ivory-muted);
+  }
+
+  .lc-matrix-legend-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lc-legend-diamond {
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    display: inline-block;
+  }
+
+  /* 右侧：按 6 个时间段胜率分析（与左侧 6 行 30px 逐行对齐） */
+  .lc-slot-wr-head {
+    height: 15px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--lc-font-mono);
+    font-size: 10px;
+    color: var(--lc-ivory-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lc-slot-wr-row {
+    height: 30px;
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lc-slot-wr-label {
+    font-family: var(--lc-font-mono);
+    font-size: 10.5px;
+    color: var(--lc-ivory-muted);
+  }
+
+  .lc-slot-wr-track {
+    height: 5px;
+    background: #1B1F26;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lc-slot-wr-fill {
+    height: 100%;
+  }
+
+  .lc-slot-wr-fill.is-pos { background: var(--lc-accent); }
+  .lc-slot-wr-fill.is-neg { background: var(--lc-loss); }
+  .lc-slot-wr-fill.is-mid { background: var(--lc-ivory); }
+
+  .lc-slot-wr-val {
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    color: var(--lc-ivory-soft);
+    white-space: nowrap;
+  }
+
+  .lc-slot-wr-val.is-pos { color: var(--lc-accent); }
+  .lc-slot-wr-val.is-neg { color: var(--lc-loss); }
+
+  .lc-tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    padding: 7px 10px;
+    background: #08090B;
+    border: 1px solid var(--lc-accent);
+    color: #FAF8F3;
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -100%);
+    transition: opacity 100ms ease;
+  }
+
+  .lc-tooltip.is-visible {
+    opacity: 1;
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width: 820px) {
+    .lc-ratings-grid {
+      grid-template-columns: 1fr;
+    }
+    .lc-metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lc-openings-shell {
+      grid-template-columns: 1fr;
+    }
+    .lc-op-divider {
+      display: none;
+    }
+    .lc-op-summary-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .lc-op-summary-spacer {
+      display: none;
+    }
+    .lc-activity-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .lc-app {
+      padding: 14px;
+    }
+    .lc-section-inner {
+      padding: 18px 16px 20px;
+    }
+    .lc-metric-grid {
+      grid-template-columns: 1fr;
+    }
+    .lc-game-card {
+      grid-template-columns: 48px 1fr;
+    }
+    .lc-gc-board {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 180px;
+      border-left: none;
+      border-top: 1px solid var(--lc-border);
+    }
+  }
+</style>
+
+<div class="lc-app" id="lc-app">
+  <div id="lc-status" class="lc-status">CONNECTING TO LICHESS API...</div>
+  <div id="lc-content" style="display:none;"></div>
+</div>
+<div id="lc-tooltip" class="lc-tooltip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    const username = "HongLiu";
+    const appEl = document.getElementById("lc-app");
+    const statusEl = document.getElementById("lc-status");
+    const contentEl = document.getElementById("lc-content");
+    const tooltipEl = document.getElementById("lc-tooltip");
+
+    const OPENING_CN = {
+      "English Opening": "英国式开局",
+      "Sicilian Defense": "西西里防御",
+      "Caro-Kann Defense": "卡罗-康防御",
+      "French Defense": "法兰西防御",
+      "Dutch Defense": "荷兰防御",
+      "Indian Defense": "印度防御",
+      "King's Indian Defense": "王翼印度防御",
+      "Queen's Gambit Declined": "后翼弃兵拒受",
+      "Queen's Gambit Accepted": "后翼弃兵接受",
+      "Queen's Pawn Game": "后兵开局",
+      "Italian Game": "意大利开局",
+      "Ruy Lopez": "西班牙开局",
+      "Scotch Game": "苏格兰开局",
+      "London System": "伦敦体系",
+      "Scandinavian Defense": "斯堪的纳维亚防御",
+      "Alekhine Defense": "阿廖欣防御",
+      "Pirc Defense": "皮尔茨防御",
+      "Modern Defense": "现代防御",
+      "Zukertort Opening": "楚克托尔特开局",
+      "Reti Opening": "列蒂开局",
+      "Vienna Game": "维也纳开局",
+      "King's Pawn Game": "王兵开局",
+      "Four Knights Game": "四马开局",
+      "Philidor Defense": "菲利道尔防御",
+      "Petrov's Defense": "俄罗斯防御",
+      "Slav Defense": "斯拉夫防御",
+      "Nimzo-Indian Defense": "尼姆佐-印度防御",
+      "Grunfeld Defense": "格林菲尔德防御",
+      "Benoni Defense": "别诺尼防御",
+      "Van't Kruijs Opening": "范特克鲁斯开局",
+      "Bird Opening": "伯德开局",
+      "Catalan Opening": "卡塔兰开局"
+    };
+
+    function layoutCenterDivider(divEl) {
+      const parent = divEl.parentElement;
+      if (!parent) return;
+      const h = parent.clientHeight;
+      if (!h) return;
+      const rows = Math.max(6, Math.min(14, Math.round(h / 26)));
+      const cols = 2;
+      const sqSize = h / rows;
+      const w = sqSize * cols;
+      const key = rows + "x" + cols;
+      if (divEl.dataset.key !== key) {
+        let cells = "";
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            cells += '<span class="' + ((r + c) % 2 === 0 ? "b" : "w") + '"></span>';
+          }
+        }
+        divEl.innerHTML = cells;
+        divEl.dataset.key = key;
+      }
+      divEl.style.width = w.toFixed(2) + "px";
+      divEl.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+      divEl.style.gridTemplateRows = "repeat(" + rows + ", 1fr)";
+      const wrap = divEl.closest("#lc-openings-wrap");
+      if (wrap) {
+        wrap.style.setProperty("--lc-op-div-w", w.toFixed(2) + "px");
+      }
+    }
+
+    // ================= 1:1 正方形单侧棋盘格动态整格算法 =================
+    function layoutSquareSpine(host) {
+      const h = host.clientHeight;
+      if (!h) return;
+      let rows;
+      let cols;
+      if (host.classList.contains("lc-edge-2x12")) {
+        rows = 12;
+        cols = 2;
+      } else {
+        const isSmall = host.classList.contains("lc-edge-sm");
+        const targetSq = isSmall ? 26 : 44;
+        rows = Math.max(4, Math.min(9, Math.round(h / targetSq)));
+        cols = host.clientWidth < 440 ? 1 : 2;
+      }
+      const sqSize = h / rows;
+      const spineW = sqSize * cols;
+
+      let spine = host.querySelector(":scope > .lc-checker-spine");
+      if (!spine) {
+        spine = document.createElement("div");
+        spine.className = "lc-checker-spine";
+        spine.setAttribute("aria-hidden", "true");
+        host.insertBefore(spine, host.firstChild);
+      }
+
+      const invert = host.classList.contains("lc-edge-invert");
+      const key = rows + "x" + cols + (invert ? "-inv" : "");
+      if (spine.dataset.key !== key) {
+        let cells = "";
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            cells += '<span class="' + ((r + c + (invert ? 1 : 0)) % 2 === 0 ? "w" : "b") + '"></span>';
+          }
+        }
+        spine.innerHTML = cells;
+        spine.dataset.key = key;
+      }
+
+      spine.style.width = spineW.toFixed(2) + "px";
+      spine.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+      spine.style.gridTemplateRows = "repeat(" + rows + ", 1fr)";
+
+      if (host.classList.contains("lc-edge-left")) {
+        host.style.paddingLeft = spineW.toFixed(2) + "px";
+      } else if (host.classList.contains("lc-edge-right")) {
+        host.style.paddingRight = spineW.toFixed(2) + "px";
+      }
+    }
+
+    const spineObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(function (entries) {
+          for (const entry of entries) {
+            if (entry.target.classList.contains("lc-op-divider")) {
+              layoutCenterDivider(entry.target);
+            } else {
+              layoutSquareSpine(entry.target);
+            }
+          }
+        })
+      : null;
+
+    function attachSpines(root) {
+      const targets = root.querySelectorAll(".lc-edge-left, .lc-edge-right");
+      targets.forEach(function (el) {
+        layoutSquareSpine(el);
+        if (spineObserver) spineObserver.observe(el);
+      });
+      const dividers = root.querySelectorAll(".lc-op-divider");
+      dividers.forEach(function (el) {
+        layoutCenterDivider(el);
+        if (spineObserver) spineObserver.observe(el);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + d;
+    }
+
+    function formatDateTime(ts) {
+      const d = new Date(ts);
+      const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      return formatDateKey(d) + " " + hm;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch("https://lichess.org/api/user/" + username);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        const data = await res.json();
+        statusEl.style.display = "none";
+        contentEl.style.display = "block";
+
+        const allCount = data.count?.all || 0;
+        const ratedCount = data.count?.rated || 0;
+        const winCount = data.count?.win || 0;
+        const lossCount = data.count?.loss || 0;
+        const drawCount = data.count?.draw || 0;
+        const winRate = ratedCount ? ((winCount / ratedCount) * 100).toFixed(1) : "0.0";
+
+        const totalWDL = Math.max(1, winCount + drawCount + lossCount);
+        const wPct = ((winCount / totalWDL) * 100).toFixed(1);
+        const dPct = ((drawCount / totalWDL) * 100).toFixed(1);
+        const lPct = ((lossCount / totalWDL) * 100).toFixed(1);
+
+        const totalSec = data.playTime?.total || 0;
+        const playTimeStr = Math.floor(totalSec / 3600) + "H " + Math.floor((totalSec % 3600) / 60) + "M";
+
+        function renderCornerChecker(tone) {
+          let cells = "";
+          for (let r = 0; r < 2; r++) {
+            for (let c = 0; c < 3; c++) {
+              cells += '<span class="' + ((r + c) % 2 === 0 ? "on" : "off") + '"></span>';
+            }
+          }
+          return '<div class="lc-corner-checker is-' + tone + '" aria-hidden="true">' + cells + "</div>";
+        }
+
+        function renderRatingCard(title, perf, isIvory, isAccentVal, countLabel) {
+          const rating = perf?.rating ?? "未评级";
+          const games = perf?.games ?? 0;
+          const rd = perf?.rd ?? 0;
+          const prog = perf?.prog ?? 0;
+          const progStr = prog > 0 ? "+" + prog : String(prog);
+          const progCls = prog > 0 ? " pos" : "";
+          return (
+            '<div class="lc-rating-card lc-edge-right lc-edge-2x12' + (isIvory ? " ivory-card lc-edge-invert" : "") + '">' +
+              '<div class="lc-rating-body">' +
+                '<div class="lc-rc-top">' +
+                  '<span class="lc-rc-name">' + title + "</span>" +
+                  '<span class="lc-rc-prog' + progCls + '">' + progStr + "</span>" +
+                "</div>" +
+                '<div class="lc-rc-val' + (isAccentVal ? " accent" : "") + '">' + escapeHtml(rating) + "</div>" +
+                '<div class="lc-rc-foot">' +
+                  "<span>" + countLabel + " " + games + "</span>" +
+                  "<span>RD " + rd + "</span>" +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }
+
+        contentEl.innerHTML =
+          '<div class="lc-hero lc-edge-right">' +
+            '<div class="lc-hero-inner">' +
+              '<div class="lc-hero-left">' +
+                '<div class="lc-eyebrow">' +
+                  '<span class="lc-brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
+                  '<span>LICHESS · LIVE TELEMETRY</span>' +
+                "</div>" +
+                '<div class="lc-hero-title-row">' +
+                  '<div class="lc-hero-title">' + escapeHtml(data.username) + "</div>" +
+                "</div>" +
+              "</div>" +
+              '<div class="lc-hero-right">' +
+                '<div class="lc-hero-logo-bg" aria-hidden="true"></div>' +
+                '<a class="lc-hero-cta" href="' + escapeHtml(data.url) + '" target="_blank" rel="noopener noreferrer">LICHESS PROFILE →</a>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+
+          '<section class="lc-section lc-edge-left">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">01</span><span>PROFILE</span><span class="lc-section-cn">基本信息</span></div>' +
+              "</div>" +
+              '<div class="lc-metric-grid">' +
+                '<div class="lc-metric-tile dark"><div class="lc-metric-label">USERNAME · 用户名</div><div class="lc-metric-value">' + escapeHtml(data.username) + "</div></div>" +
+                '<div class="lc-metric-tile light"><div class="lc-metric-label">REGION · 国家/地区</div><div class="lc-metric-value">' + escapeHtml(data.profile?.flag || "—") + "</div></div>" +
+                '<div class="lc-metric-tile dark"><div class="lc-metric-label">CREATED · 账户创建</div><div class="lc-metric-value">' + formatDateKey(new Date(data.createdAt)) + "</div></div>" +
+                '<div class="lc-metric-tile light"><div class="lc-metric-label">LAST SEEN · 最后在线</div><div class="lc-metric-value">' + formatDateKey(new Date(data.seenAt)) + "</div></div>" +
+                '<div class="lc-metric-tile dark"><div class="lc-metric-label">PLAY TIME · 总游戏时长</div><div class="lc-metric-value">' + playTimeStr + "</div></div>" +
+                '<div class="lc-metric-tile light"><div class="lc-metric-label">PORTAL · 主页链接</div><a class="lc-metric-link" href="' + escapeHtml(data.url) + '" target="_blank" rel="noopener noreferrer">访问主页 →</a></div>' +
+              "</div>" +
+            "</div>" +
+          "</section>" +
+
+          '<section class="lc-section lc-edge-right">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">02</span><span>RECORD</span><span class="lc-section-cn">对局统计</span></div>' +
+              "</div>" +
+              '<div class="lc-metric-grid">' +
+                '<div class="lc-metric-tile dark"><div class="lc-metric-label">ALL GAMES · 总对局数</div><div class="lc-metric-value">' + allCount + "</div></div>" +
+                '<div class="lc-metric-tile light"><div class="lc-metric-label">RATED · 计分对局</div><div class="lc-metric-value">' + ratedCount + "</div></div>" +
+                '<div class="lc-metric-tile dark">' + renderCornerChecker("green") + '<div class="lc-metric-label">WIN RATE · 胜率</div><div class="lc-metric-value accent">' + winRate + "%</div></div>" +
+                '<div class="lc-metric-tile light">' + renderCornerChecker("red") + '<div class="lc-metric-label">LOSSES · 负局</div><div class="lc-metric-value loss">' + lossCount + "</div></div>" +
+                '<div class="lc-metric-tile dark"><div class="lc-metric-label">DRAWS · 和局</div><div class="lc-metric-value">' + drawCount + "</div></div>" +
+                '<div class="lc-metric-tile light">' + renderCornerChecker("green") + '<div class="lc-metric-label">WINS · 胜局</div><div class="lc-metric-value accent">' + winCount + "</div></div>" +
+              "</div>" +
+              '<div class="lc-wdl-strip">' +
+                '<div class="lc-wdl-head">' +
+                  '<span>WIN ' + wPct + '% (' + winCount + ')</span>' +
+                  '<span>DRAW ' + dPct + '% (' + drawCount + ')</span>' +
+                  '<span>LOSS ' + lPct + '% (' + lossCount + ')</span>' +
+                "</div>" +
+                '<div class="lc-wdl-track">' +
+                  '<div class="lc-wdl-w" style="width:' + wPct + '%;"></div>' +
+                  '<div class="lc-wdl-d" style="width:' + dPct + '%;"></div>' +
+                  '<div class="lc-wdl-l" style="width:' + lPct + '%;"></div>' +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+          "</section>" +
+
+          '<section class="lc-section">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">03</span><span>RATINGS</span><span class="lc-section-cn">等级分</span></div>' +
+              "</div>" +
+              '<div class="lc-ratings-grid">' +
+                renderRatingCard("RAPID · 快棋", data.perfs?.rapid, false, false, "GAMES") +
+                renderRatingCard("BLITZ · 超快棋", data.perfs?.blitz, true, false, "GAMES") +
+                renderRatingCard("PUZZLE · 谜题", data.perfs?.puzzle, false, true, "SOLVED") +
+              "</div>" +
+            "</div>" +
+          "</section>" +
+
+          '<section class="lc-section lc-edge-left">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">04</span><span>RATING CURVE</span><span class="lc-section-cn">等级分历史</span></div>' +
+              "</div>" +
+              '<div class="lc-chart-legend" id="lc-chart-legend"></div>' +
+              '<div class="lc-chart-wrap" id="lc-chart-wrap"><canvas id="lc-rating-chart"></canvas></div>' +
+            "</div>" +
+          "</section>" +
+
+          '<section class="lc-section">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">05</span><span>RECENT GAMES</span><span class="lc-section-cn">最近对局</span></div>' +
+              "</div>" +
+              '<div id="lc-recent-games" class="lc-games-list"><div class="lc-status">LOADING RECENT GAMES...</div></div>' +
+            "</div>" +
+          "</section>" +
+
+          '<section class="lc-section">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">06</span><span>OPENING REPERTOIRE</span><span class="lc-section-cn">常用开局</span></div>' +
+              "</div>" +
+              '<div id="lc-openings-wrap"><div class="lc-status">LOADING OPENINGS...</div></div>' +
+            "</div>" +
+          "</section>" +
+
+          '<section class="lc-section lc-edge-left">' +
+            '<div class="lc-section-inner">' +
+              '<div class="lc-section-head">' +
+                '<div class="lc-section-title"><span class="lc-section-num">07</span><span>ACTIVITY MATRIX</span><span class="lc-section-cn">对局活跃矩阵</span></div>' +
+              "</div>" +
+              '<div id="lc-activity-wrap"><div class="lc-status">LOADING ACTIVITY...</div></div>' +
+            "</div>" +
+          "</section>";
+
+        attachSpines(contentEl);
+        loadRatedGamesAnalytics();
+        loadRecentGames();
+      } catch (err) {
+        statusEl.className = "lc-status is-error";
+        statusEl.textContent = "FAILED TO LOAD LICHESS DATA: " + err.message;
+      }
+    }
+
+    async function loadRatedGamesAnalytics() {
+      let ratedGames = [];
+      try {
+        const gRes = await fetch("https://lichess.org/api/games/user/" + username + "?max=100&rated=true&moves=false&opening=true", {
+          headers: { Accept: "application/x-ndjson" }
+        });
+        if (gRes.ok) {
+          const text = await gRes.text();
+          ratedGames = text
+            .trim()
+            .split("\n")
+            .filter(function (line) { return line.trim(); })
+            .map(function (line) {
+              try { return JSON.parse(line); } catch (e) { return null; }
+            })
+            .filter(Boolean);
+        }
+      } catch (e) {}
+
+      await renderRatingHistory(ratedGames);
+      renderOpenings(ratedGames);
+      renderActivityMatrix(ratedGames);
+    }
+
+    async function renderRatingHistory(ratedGames) {
+      const wrapEl = document.getElementById("lc-chart-wrap");
+      const legendEl = document.getElementById("lc-chart-legend");
+      try {
+        const seriesMap = {
+          rapid: new Map(),
+          blitz: new Map(),
+          puzzle: new Map()
+        };
+
+        const res = await fetch("https://lichess.org/api/user/" + username + "/rating-history");
+        const history = res.ok ? await res.json() : [];
+
+        if (Array.isArray(history) && history.length > 0) {
+          const nameMap = { Rapid: "rapid", Blitz: "blitz", Puzzles: "puzzle", Puzzle: "puzzle" };
+          history.forEach(function (item) {
+            const key = nameMap[item.name];
+            if (!key || !Array.isArray(item.points)) return;
+            item.points.slice(-30).forEach(function (p) {
+              const dateKey = p[0] + "-" + String(p[1] + 1).padStart(2, "0") + "-" + String(p[2]).padStart(2, "0");
+              seriesMap[key].set(dateKey, p[3]);
+            });
+          });
+        }
+
+        const hasHistoryPoints = seriesMap.rapid.size > 0 || seriesMap.blitz.size > 0 || seriesMap.puzzle.size > 0;
+        if (!hasHistoryPoints && ratedGames.length > 0) {
+          [...ratedGames].reverse().forEach(function (g) {
+            if (g.perf !== "rapid" && g.perf !== "blitz") return;
+            const isWhite = g.players?.white?.user?.id?.toLowerCase() === username.toLowerCase();
+            const me = isWhite ? g.players?.white : g.players?.black;
+            if (!me || typeof me.rating !== "number") return;
+            const afterRating = me.rating + (me.ratingDiff || 0);
+            const dateKey = formatDateKey(new Date(g.createdAt));
+            seriesMap[g.perf].set(dateKey, afterRating);
+          });
+        }
+
+        const allLabelsSet = new Set();
+        ["rapid", "blitz", "puzzle"].forEach(function (k) {
+          seriesMap[k].forEach(function (_, dateKey) { allLabelsSet.add(dateKey); });
+        });
+        const sortedLabels = Array.from(allLabelsSet).sort();
+
+        const configs = [
+          { key: "rapid", label: "RAPID 快棋", color: "#F4F1EA", dash: [] },
+          { key: "blitz", label: "BLITZ 超快棋", color: "#86847D", dash: [5, 4] },
+          { key: "puzzle", label: "PUZZLE 谜题", color: "#39c874", dash: [] }
+        ];
+
+        const datasets = [];
+        const legendHtml = [];
+
+        configs.forEach(function (cfg) {
+          if (seriesMap[cfg.key].size === 0) return;
+          legendHtml.push('<span><span class="lc-swatch" style="background:' + cfg.color + ';"></span>' + cfg.label + "</span>");
+          datasets.push({
+            label: cfg.label,
+            data: sortedLabels.map(function (d) { return seriesMap[cfg.key].has(d) ? seriesMap[cfg.key].get(d) : null; }),
+            borderColor: cfg.color,
+            backgroundColor: cfg.color,
+            borderWidth: 2,
+            borderDash: cfg.dash,
+            pointRadius: 2.5,
+            pointHoverRadius: 5,
+            pointBackgroundColor: cfg.color,
+            spanGaps: true,
+            tension: 0
+          });
+        });
+
+        legendEl.innerHTML = legendHtml.join("");
+
+        if (datasets.length === 0) {
+          wrapEl.innerHTML = '<div class="lc-status">NO RATING HISTORY AVAILABLE</div>';
+          return;
+        }
+
+        const ctx = document.getElementById("lc-rating-chart");
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: sortedLabels,
+            datasets: datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#08090B",
+                borderColor: "#39c874",
+                borderWidth: 1,
+                titleColor: "#FAF8F3",
+                bodyColor: "#CFCBC2",
+                cornerRadius: 0,
+                padding: 10
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: "rgba(244, 241, 234, 0.05)" },
+                ticks: { color: "#86847D", font: { family: "JetBrains Mono, monospace", size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+                border: { color: "#22262E" }
+              },
+              y: {
+                beginAtZero: false,
+                grid: { color: "rgba(244, 241, 234, 0.06)" },
+                ticks: { color: "#86847D", font: { family: "JetBrains Mono, monospace", size: 10 } },
+                border: { color: "#22262E" }
+              }
+            }
+          }
+        });
+      } catch (err) {
+        wrapEl.innerHTML = '<div class="lc-status is-error">FAILED TO LOAD RATING HISTORY</div>';
+      }
+    }
+
+    function renderOpenings(ratedGames) {
+      const wrapEl = document.getElementById("lc-openings-wrap");
+      if (!ratedGames.length) {
+        wrapEl.innerHTML = '<div class="lc-status">NO OPENING DATA</div>';
+        return;
+      }
+
+      const byWhite = new Map();
+      const byBlack = new Map();
+      const sideTotals = {
+        white: { w: 0, d: 0, l: 0, n: 0 },
+        black: { w: 0, d: 0, l: 0, n: 0 }
+      };
+
+      ratedGames.forEach(function (g) {
+        const isWhite = g.players?.white?.user?.id?.toLowerCase() === username.toLowerCase();
+        const myColor = isWhite ? "white" : "black";
+        const res = !g.winner ? "d" : (g.winner === myColor ? "w" : "l");
+        sideTotals[myColor][res] += 1;
+        sideTotals[myColor].n += 1;
+
+        if (!g.opening || !g.opening.name) return;
+        const baseName = g.opening.name.split(":")[0].trim();
+        const map = isWhite ? byWhite : byBlack;
+        if (!map.has(baseName)) {
+          map.set(baseName, { name: baseName, eco: g.opening.eco || "", w: 0, d: 0, l: 0, n: 0 });
+        }
+        const item = map.get(baseName);
+        item[res] += 1;
+        item.n += 1;
+      });
+
+      function buildSideSummaryCell(label, st) {
+        const wr = st.n ? ((st.w / st.n) * 100).toFixed(1) : "0.0";
+        const wp = st.n ? ((st.w / st.n) * 100).toFixed(1) : "0";
+        const dp = st.n ? ((st.d / st.n) * 100).toFixed(1) : "0";
+        const lp = st.n ? ((st.l / st.n) * 100).toFixed(1) : "0";
+        return (
+          '<div class="lc-op-summary-cell">' +
+            '<div class="lc-op-summary-head">' +
+              "<span>" + label + "</span>" +
+              '<span class="lc-op-summary-val">' + wr + "%</span>" +
+            "</div>" +
+            '<div class="lc-op-summary-bar">' +
+              '<div class="lc-op-bar-w" style="width:' + wp + '%;"></div>' +
+              '<div class="lc-op-bar-d" style="width:' + dp + '%;"></div>' +
+              '<div class="lc-op-bar-l" style="width:' + lp + '%;"></div>' +
+            "</div>" +
+          "</div>"
+        );
+      }
+
+      function buildColHtml(map, titleEn, titleCn, colCls) {
+        const list = Array.from(map.values())
+          .sort(function (a, b) { return b.n - a.n; })
+          .slice(0, 5);
+        const totalG = Array.from(map.values()).reduce(function (acc, it) { return acc + it.n; }, 0);
+
+        const rowsHtml = list.length
+          ? list
+              .map(function (it) {
+                const wr = Math.round((it.w / Math.max(1, it.n)) * 100);
+                const wp = ((it.w / it.n) * 100).toFixed(1);
+                const dp = ((it.d / it.n) * 100).toFixed(1);
+                const lp = ((it.l / it.n) * 100).toFixed(1);
+                const cnName = OPENING_CN[it.name] || it.name;
+                return (
+                  '<div class="lc-op-row">' +
+                    '<div class="lc-op-top">' +
+                      '<div class="lc-op-name-wrap" title="' + escapeHtml(it.name) + '">' +
+                        '<span class="lc-op-eco">' + escapeHtml(it.eco || "—") + "</span>" +
+                        '<span class="lc-op-name">' + escapeHtml(cnName) + "</span>" +
+                      "</div>" +
+                      '<span class="lc-op-stat">' + it.n + "G · " + wr + "%</span>" +
+                    "</div>" +
+                    '<div class="lc-op-bar">' +
+                      '<div class="lc-op-bar-w" style="width:' + wp + '%;"></div>' +
+                      '<div class="lc-op-bar-d" style="width:' + dp + '%;"></div>' +
+                      '<div class="lc-op-bar-l" style="width:' + lp + '%;"></div>' +
+                    "</div>" +
+                  "</div>"
+                );
+              })
+              .join("")
+          : '<div class="lc-status">NO DATA</div>';
+
+        return (
+          '<div class="lc-op-col ' + colCls + '">' +
+            '<div class="lc-op-col-head">' +
+              "<span>" + titleEn + " · " + titleCn + "</span>" +
+              '<span class="lc-op-col-sub">' + totalG + "G</span>" +
+            "</div>" +
+            '<div class="lc-op-list">' + rowsHtml + "</div>" +
+          "</div>"
+        );
+      }
+
+      wrapEl.innerHTML =
+        '<div class="lc-openings-shell">' +
+          buildColHtml(byWhite, "AS WHITE", "执白", "white-col") +
+          '<div class="lc-op-divider" aria-hidden="true"></div>' +
+          buildColHtml(byBlack, "AS BLACK", "执黑", "black-col") +
+        "</div>" +
+        '<div class="lc-op-summary-grid">' +
+          buildSideSummaryCell("WHITE WIN RATE · 执白胜率", sideTotals.white) +
+          '<div class="lc-op-summary-spacer" aria-hidden="true"></div>' +
+          buildSideSummaryCell("BLACK WIN RATE · 执黑胜率", sideTotals.black) +
+        "</div>";
+
+      attachSpines(wrapEl);
+    }
+
+    function renderActivityMatrix(ratedGames) {
+      const wrapEl = document.getElementById("lc-activity-wrap");
+      if (!ratedGames.length) {
+        wrapEl.innerHTML = '<div class="lc-status">NO ACTIVITY DATA</div>';
+        return;
+      }
+
+      const slots = ["00–04", "04–08", "08–12", "12–16", "16–20", "20–24"];
+      const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+      const daysCn = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+
+      const matrix = Array.from({ length: 6 }, function () {
+        return Array.from({ length: 7 }, function () {
+          return { w: 0, d: 0, l: 0, n: 0 };
+        });
+      });
+      const slotTotals = Array.from({ length: 6 }, function () {
+        return { w: 0, d: 0, l: 0, n: 0 };
+      });
+
+      ratedGames.forEach(function (g) {
+        const isWhite = g.players?.white?.user?.id?.toLowerCase() === username.toLowerCase();
+        const myColor = isWhite ? "white" : "black";
+        const res = !g.winner ? "d" : (g.winner === myColor ? "w" : "l");
+        const d = new Date(g.createdAt);
+        const wd = (d.getDay() + 6) % 7;
+        const s = Math.floor(d.getHours() / 4);
+        matrix[s][wd][res] += 1;
+        matrix[s][wd].n += 1;
+        slotTotals[s][res] += 1;
+        slotTotals[s].n += 1;
+      });
+
+      let maxCell = 1;
+      for (let s = 0; s < 6; s++) {
+        for (let wd = 0; wd < 7; wd++) {
+          if (matrix[s][wd].n > maxCell) maxCell = matrix[s][wd].n;
+        }
+      }
+
+      function getLevel(n) {
+        if (!n) return 0;
+        const r = n / maxCell;
+        if (r <= 0.25) return 1;
+        if (r <= 0.5) return 2;
+        if (r <= 0.75) return 3;
+        return 4;
+      }
+
+      const matrixRowsHtml = slots
+        .map(function (slotLabel, s) {
+          const cellsHtml = days
+            .map(function (_, wd) {
+              const cell = matrix[s][wd];
+              const lv = getLevel(cell.n);
+              const wr = cell.n ? Math.round((cell.w / cell.n) * 100) : 0;
+              const tip = daysCn[wd] + " " + slotLabel + " · " + cell.n + " 局" +
+                (cell.n ? " (" + cell.w + "胜 " + cell.d + "和 " + cell.l + "负 · 胜率 " + wr + "%)" : "");
+              return (
+                '<div class="lc-diamond-cell">' +
+                  '<div class="lc-diamond" data-lv="' + lv + '" data-tip="' + escapeHtml(tip) + '"></div>' +
+                "</div>"
+              );
+            })
+            .join("");
+          return (
+            '<div class="lc-matrix-row">' +
+              '<div class="lc-matrix-slot">' + slotLabel + "</div>" +
+              cellsHtml +
+            "</div>"
+          );
+        })
+        .join("");
+
+      const slotBarsHtml = slots
+        .map(function (slotLabel, s) {
+          const st = slotTotals[s];
+          const wr = st.n ? Math.round((st.w / st.n) * 100) : 0;
+          const tone = !st.n ? "" : (wr >= 52 ? " is-pos" : (wr <= 45 ? " is-neg" : " is-mid"));
+          const valText = st.n ? (wr + "%") : "—";
+          return (
+            '<div class="lc-slot-wr-row">' +
+              '<span class="lc-slot-wr-label">' + slotLabel + "</span>" +
+              '<div class="lc-slot-wr-track">' +
+                '<div class="lc-slot-wr-fill' + tone + '" style="width:' + (st.n ? wr : 0) + '%;"></div>' +
+              "</div>" +
+              '<span class="lc-slot-wr-val' + tone + '">' + valText + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      wrapEl.innerHTML =
+        '<div class="lc-activity-grid">' +
+          '<div>' +
+            '<div class="lc-matrix-head"><div></div>' + days.map(function (d) { return "<div>" + d + "</div>"; }).join("") + "</div>" +
+            matrixRowsHtml +
+            '<div class="lc-matrix-legend">' +
+              "<span>LESS</span>" +
+              '<span class="lc-matrix-legend-dots">' +
+                '<span class="lc-legend-diamond" style="background:#1F242C;"></span>' +
+                '<span class="lc-legend-diamond" style="background:#4A5056;"></span>' +
+                '<span class="lc-legend-diamond" style="background:#7E8280;"></span>' +
+                '<span class="lc-legend-diamond" style="background:#B9B8B2;"></span>' +
+                '<span class="lc-legend-diamond" style="background:#F4F1EA;"></span>' +
+              "</span>" +
+              "<span>MORE</span>" +
+            "</div>" +
+          "</div>" +
+          '<div>' +
+            '<div class="lc-slot-wr-head"><span>TIME SLOT · 时段胜率</span><span>WIN%</span></div>' +
+            slotBarsHtml +
+          "</div>" +
+        "</div>";
+
+      wrapEl.addEventListener("mousemove", function (e) {
+        const target = e.target.closest(".lc-diamond");
+        if (!target) {
+          tooltipEl.classList.remove("is-visible");
+          return;
+        }
+        tooltipEl.textContent = target.getAttribute("data-tip") || "";
+        tooltipEl.style.left = e.clientX + "px";
+        tooltipEl.style.top = (e.clientY - 12) + "px";
+        tooltipEl.classList.add("is-visible");
+      });
+
+      wrapEl.addEventListener("mouseleave", function () {
+        tooltipEl.classList.remove("is-visible");
+      });
+    }
+
+    async function loadRecentGames() {
+      const container = document.getElementById("lc-recent-games");
+      try {
+        const res = await fetch("https://lichess.org/api/games/user/" + username + "?max=3&moves=false&opening=false", {
+          headers: { Accept: "application/x-ndjson" }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        const text = await res.text();
+        const lines = text.trim().split("\n").filter(function (line) { return line.trim(); });
+        if (!lines.length) {
+          container.innerHTML = '<div class="lc-status">NO RECENT GAMES</div>';
+          return;
+        }
+
+        const statusMap = {
+          mate: "将杀",
+          resign: "认输",
+          stalemate: "逼和",
+          timeout: "超时",
+          draw: "和棋",
+          outoftime: "超时",
+          cheat: "作弊",
+          noStart: "未开始",
+          unknownFinish: "异常结束",
+          variantEnd: "变体结束"
+        };
+
+        const imgOpen = "<" + "img";
+        const gamesHtml = [];
+
+        for (let i = 0; i < Math.min(3, lines.length); i++) {
+          try {
+            const gameData = JSON.parse(lines[i]);
+            const isWhite = gameData.players.white.user?.id?.toLowerCase() === username.toLowerCase();
+            const opponent = isWhite ? gameData.players.black : gameData.players.white;
+            const myPlayer = isWhite ? gameData.players.white : gameData.players.black;
+            const myColor = isWhite ? "white" : "black";
+
+            let result = "draw";
+            let resScore = "½";
+            let resText = "和";
+            if (gameData.winner) {
+              result = gameData.winner === myColor ? "win" : "loss";
+              resScore = result === "win" ? "1" : "0";
+              resText = result === "win" ? "胜" : "负";
+            }
+
+            const opponentName = opponent.user?.name || opponent.user?.id || "匿名";
+            const opponentRating = opponent.rating || "?";
+            const speed = (gameData.speed || "未知").toUpperCase();
+            const dateStr = formatDateTime(gameData.createdAt);
+            const ratingDiff = myPlayer.ratingDiff || 0;
+            const diffText = ratingDiff > 0 ? "+" + ratingDiff : String(ratingDiff);
+            const diffCls = ratingDiff > 0 ? " pos" : (ratingDiff < 0 ? " neg" : "");
+            const statusText = statusMap[gameData.status] || gameData.status || "未知";
+            const mySq = isWhite ? "w" : "b";
+
+            gamesHtml.push(
+              '<div class="lc-game-card lc-edge-right lc-edge-sm">' +
+                '<div class="lc-gc-res ' + result + '">' +
+                  '<span class="lc-gc-res-num">' + resScore + "</span>" +
+                  '<span class="lc-gc-res-txt">' + resText + "</span>" +
+                "</div>" +
+                '<div class="lc-gc-info">' +
+                  '<div class="lc-gc-players">' +
+                    '<span><span class="lc-sq-ind ' + mySq + '"></span>VS ' + escapeHtml(opponentName) + '</span>' +
+                    '<span class="lc-gc-elo">(' + escapeHtml(opponentRating) + ")</span>" +
+                  "</div>" +
+                  '<div class="lc-gc-meta">' +
+                    "<span>" + escapeHtml(speed) + "</span>" +
+                    "<span>·</span>" +
+                    "<span>" + escapeHtml(statusText) + "</span>" +
+                    "<span>·</span>" +
+                    "<span>" + dateStr + "</span>" +
+                    "<span>·</span>" +
+                    '<span class="lc-gc-diff' + diffCls + '">ELO ' + diffText + "</span>" +
+                  "</div>" +
+                  '<a class="lc-gc-link" href="https://lichess.org/' + escapeHtml(gameData.id) + '" target="_blank" rel="noopener noreferrer">VIEW GAME · 查看棋局 →</a>' +
+                "</div>" +
+                '<div class="lc-gc-board">' +
+                  imgOpen + ' src="https://lichess1.org/game/export/png/' + escapeHtml(gameData.id) + '.png?theme=grey" alt="终局棋盘" loading="lazy">' +
+                "</div>" +
+              "</div>"
+            );
+          } catch (e) {}
+        }
+
+        container.innerHTML = gamesHtml.length ? gamesHtml.join("") : '<div class="lc-status">NO RECENT GAMES</div>';
+        attachSpines(container);
+      } catch (err) {
+        container.innerHTML = '<div class="lc-status is-error">FAILED TO LOAD GAMES: ' + escapeHtml(err.message) + "</div>";
+      }
+    }
+
+    loadData();
+  })();
+</script>
+
+
+    
+  </article>
+
+  
+      
+
+  
+  
+  <div class="nexmoe-post-meta nexmoe-rainbow">
+   
+    
+        <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E5%9B%BD%E9%99%85%E8%B1%A1%E6%A3%8B/" rel="tag">国际象棋</a>
+    
+</div>
+  
+  
+    <script async src="/js/copy-codeblock.js?v=1796219325861"></script>
+  
+
+  
+      <div class="nexmoe-post-footer">
+          <div id="comment-card" class="comment-card">
+  <div class="main-title-bar">
+    <div class="main-title-dot"></div>
+    <div class="main-title">评论</div>
+  </div>
+  <div id="twikoo" class="twikoo-container">
+    <div class="twikoo-loading">评论加载中…</div>
+    <div class="twikoo-error" style="display:none;color:#999;margin-top:8px;">评论加载失败，若持续失败请联系站长或稍后重试。</div>
+  </div>
+</div>
+<script>
+  // 动态注入 Twikoo 脚本并添加错误回退
+  (function(){
+    function tryLoad(src, onload, onerror){
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = onload;
+      s.onerror = onerror;
+      (document.head || document.body).appendChild(s);
+    }
+
+    function showError(){
+      var err = document.querySelector('#twikoo .twikoo-error');
+      var load = document.querySelector('#twikoo .twikoo-loading');
+      if(load) load.style.display = 'none';
+      if(err) err.style.display = 'block';
+    }
+
+    function initTwikoo(){
+      try{
+        var env = 'https://twikoo-hongliuicu.vercel.app';
+        if(!twikoo || typeof twikoo.init !== 'function'){
+          showError();
+          return;
+        }
+        twikoo.init({
+          envId: env,
+          el: '#twikoo',
+          path: location.pathname,
+          visitor: false
+        });
+        setTimeout(function(){
+          var container = document.getElementById('twikoo');
+          var load = container.querySelector('.twikoo-loading');
+          if(load) load.style.display = 'none';
+          if(container && container.children.length <= 1){
+            showError();
+          }
+        }, 5000);
+      }catch(e){
+        showError();
+      }
+    }
+
+    // 先尝试加载站点同源文件，减少被追踪阻止的概率；若失败再回退到 CDN
+    tryLoad('/js/twikoo.all.min.js', initTwikoo, function(){
+      // fallback to CDN (may still be blocked by tracking prevention)
+      tryLoad('https://cdn.staticfile.org/twikoo/1.6.26/twikoo.all.min.js', initTwikoo, showError);
+    });
+  })();
+</script>
+
+      </div>
+  
+</div></div><div class="nexmoe-post-right">    <div class="nexmoe-fixed">
+        <div class="nexmoe-tool">
+
+            
+
+            
+            
+
+            
+
+            <a href="#nexmoe-content" class="backtop toc-link" aria-label="Back To Top" title="top"><button class="mdui-fab mdui-ripple"><i class="nexmoefont icon-caret-top"></i></button></a>
+        </div>
+    </div>
+</div></div><div id="nexmoe-footer"><!--!--></div><div id="nexmoe-search-space"><div class="search-container"><div class="search-header"><div class="search-input-container"><input class="search-input" type="text" placeholder="搜索" onInput="sinput();"></div><a class="search-close" onclick="sclose();">×</a></div><div class="search-body"></div></div></div><div><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2058306854838448" crossorigin="anonymous"></script>
+</div></body></html>
