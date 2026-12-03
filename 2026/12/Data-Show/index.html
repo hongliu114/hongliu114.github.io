@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh"><head>
+<title>Vibe日记-两个数据实时显示页面 - HongLiu的小站</title>
+<meta charset="UTF-8">
+<meta name="keywords" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+
+<link rel="shortcut icon" href="/image/avator_1.jpg" type="image/x-icon" />
+<meta name="description" content="前言最近安装了Antigravity，并通过不知道哪来的一个月优惠开通了Gemini的Pro。俗话讲「拿着锤子看谁都像钉子」，所以再一次陷入了Vibe Coding的热潮（并且反重力的额度我目前根本用不完）。最近一两个月使用微信读书阅读很频繁，问过AI发现微信读书竟然有很方便的API接口，并且给的数据也很全（真不愧是腾讯最后的良心），于是使用Gemini搓了一版微信读书的数据实时显示。由于被各种A">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vibe日记-两个数据实时显示页面">
+<meta property="og:url" content="https://hongliu.icu/2026/12/Data-Show/index.html">
+<meta property="og:site_name" content="HongLiu的小站">
+<meta property="og:description" content="前言最近安装了Antigravity，并通过不知道哪来的一个月优惠开通了Gemini的Pro。俗话讲「拿着锤子看谁都像钉子」，所以再一次陷入了Vibe Coding的热潮（并且反重力的额度我目前根本用不完）。最近一两个月使用微信读书阅读很频繁，问过AI发现微信读书竟然有很方便的API接口，并且给的数据也很全（真不愧是腾讯最后的良心），于是使用Gemini搓了一版微信读书的数据实时显示。由于被各种A">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/1.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/2.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/3.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/4.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/5.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/6.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/7.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/8.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/9.jpg">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/10.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/11.png">
+<meta property="og:image" content="https://hongliu.icu/image/Data-Show/12.png">
+<meta property="article:published_time" content="2026-12-02T13:40:29.000Z">
+<meta property="article:modified_time" content="2026-12-03T06:14:52.168Z">
+<meta property="article:author" content="HongLiu">
+<meta property="article:tag" content="日志">
+<meta property="article:tag" content="网站">
+<meta property="article:tag" content="国际象棋">
+<meta property="article:tag" content="阅读">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hongliu.icu/image/Data-Show/1.png">
+
+<link rel="stylesheet" href="/lib/fancybox/fancybox.css">
+<link rel="stylesheet" href="/lib/mdui_043tiny/mdui.css">
+
+
+<link rel="stylesheet" href="/lib/iconfont/iconfont.css?v=1796278560853">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="/css/style.css?v=1796278560853">
+
+
+
+
+    
+        <link rel="stylesheet" href="/custom.css?v=1796278560853">
+    
+
+
+
+<script src="/lib/mdui_043tiny/mdui.js" async></script>
+<script src="/lib/fancybox/fancybox.umd.js" async></script>
+<script src="/lib/lax.min.js" async></script>
+
+
+<script async src="/js/app.js?v=1796278560853"></script>
+
+ 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?ee747b5c2e5f5223579bf6411c469fb6";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script defer src="https://umami.hongliu.icu/style.css" data-website-id="f89e7e02-e140-4e0b-87bc-99ab9b33505c"></script>
+
+
+<link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/rss.xml" title="HongLiu的小站" type="application/atom+xml">
+</head><body class="nexmoe mdui-drawer-body-left"><div id="nexmoe-background"><div class="nexmoe-bg" style="background-image: url(/image/banner_2.png)"></div><div class="mdui-appbar mdui-shadow-0"><div class="mdui-toolbar"><a class="mdui-btn mdui-btn-icon mdui-ripple" mdui-drawer="{target: &#039;#drawer&#039;, swipe: true}" title="menu"><i class="mdui-icon nexmoefont icon-menu"></i></a><div class="mdui-toolbar-spacer"></div><a class="mdui-btn mdui-btn-icon" href="/" title="HongLiu"><img src="/image/avator_1.jpg" alt="HongLiu"></a></div></div></div><div id="nexmoe-header"><div class="nexmoe-drawer mdui-drawer" id="drawer">
+    <div class="nexmoe-avatar mdui-ripple">
+        <a href="/" title="HongLiu">
+            <img src="/image/avator_1.jpg" alt="HongLiu" alt="HongLiu">
+        </a>
+    </div>
+    <div class="nexmoe-count">
+        <div><span>文章</span>46</div>
+        <div><span>标签</span>42</div>
+        <div><span>分类</span>9</div>
+    </div>
+    <div class="nexmoe-list mdui-list" mdui-collapse="{accordion: true}">
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/" title="首页">
+            <i class="mdui-list-item-icon nexmoefont icon-home"></i>
+            <div class="mdui-list-item-content">
+                首页
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/archive" title="文章归档">
+            <i class="mdui-list-item-icon nexmoefont icon-container"></i>
+            <div class="mdui-list-item-content">
+                文章归档
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/PY.html" title="友情链接">
+            <i class="mdui-list-item-icon nexmoefont icon-unorderedlist"></i>
+            <div class="mdui-list-item-content">
+                友情链接
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" href="/about" title="关于">
+            <i class="mdui-list-item-icon nexmoefont icon-info-circle"></i>
+            <div class="mdui-list-item-content">
+                关于
+            </div>
+        </a>
+        
+        <a class="nexmoe-list-item mdui-list-item mdui-ripple false" target="_blank" rel="noopener" href="https://www.travellings.cn/plain.html" title="开往">
+            <i class="mdui-list-item-icon nexmoefont fa-solid fa-train-subway"></i>
+            <div class="mdui-list-item-content">
+                开往
+            </div>
+        </a>
+        
+    </div>
+    
+    
+        
+        <div class="nexmoe-widget-wrap">
+    <div class="nexmoe-widget nexmoe-search">
+        
+            <form id="search_form">
+                <label><input class="st-default-search-input" id="search_value" name="q" type="search" placeholder="搜索" style="
+                    font-size: 15px !important;
+                    height: 56px !important;
+                    background-image: none;
+                "></label>
+            </form>
+         
+    </div>
+</div>
+
+
+	<script async src="/js/search.js?v=1796278560855"></script>
+
+
+
+    
+        
+        <div class="nexmoe-widget-wrap">
+	<div class="nexmoe-widget nexmoe-social">
+		<a
+			class="mdui-ripple"
+			href="https://qm.qq.com/q/BqxvpkC1fG"
+			target="_blank"
+			mdui-tooltip="{content: 'QQ'}"
+			style="
+				color: rgb(249, 174, 8);
+				background-color: rgba(249, 174, 8, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-QQ"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://space.bilibili.com/412489247"
+			target="_blank"
+			mdui-tooltip="{content: '哔哩哔哩'}"
+			style="
+				color: rgb(231, 106, 141);
+				background-color: rgba(231, 106, 141, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-bilibili"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://github.com/hongliu114"
+			target="_blank"
+			mdui-tooltip="{content: 'GitHub'}"
+			style="
+				color: rgb(25, 23, 23);
+				background-color: rgba(25, 23, 23, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-github"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="https://www.zhihu.com/people/dai-fu-dian-de-fan-zhi-zi"
+			target="_blank"
+			mdui-tooltip="{content: '知乎'}"
+			style="
+				color: rgb(30, 136, 229);
+				background-color: rgba(30, 136, 229, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-zhihu"
+			></i> </a
+		><a
+			class="mdui-ripple"
+			href="/rss.xml"
+			target="_blank"
+			mdui-tooltip="{content: 'RSS'}"
+			style="
+				color: rgb(247, 132, 34);
+				background-color: rgba(247, 132, 34, .1);
+			"
+		>
+			<i
+				class="nexmoefont icon-rss"
+			></i> </a
+		>
+	</div>
+</div>
+
+    
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <h3 class="nexmoe-widget-title">文章分类</h3>
+    <div class="nexmoe-widget">
+
+      <ul class="category-list">
+
+        
+
+
+        
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/其他/">其他</a>
+          <span class="category-list-count">4</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/半月刊/">半月刊</a>
+          <span class="category-list-count">11</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/国象/">国象</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/手工教程/">手工教程</a>
+          <span class="category-list-count">1</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/技术文档/">技术文档</a>
+          <span class="category-list-count">2</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/探索日记/">探索日记</a>
+          <span class="category-list-count">3</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/日常/">日常</a>
+          <span class="category-list-count">6</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/杂谈/">杂谈</a>
+          <span class="category-list-count">7</span>
+        </li>
+
+        
+
+        <li class="category-list-item">
+          <a class="category-list-link" href="/categories/知识笔记/">知识笔记</a>
+          <span class="category-list-count">10</span>
+        </li>
+
+        
+      </ul>
+
+    </div>
+  </div>
+
+
+    
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <div id="randomtagcloud" class="nexmoe-widget tagcloud nexmoe-rainbow">
+      <a href="/tags/HAM/" style="font-size: 11.25px;">HAM</a> <a href="/tags/RM/" style="font-size: 16.25px;">RM</a> <a href="/tags/%E4%B9%A6%E7%B1%8D/" style="font-size: 13.75px;">书籍</a> <a href="/tags/%E4%BF%9D%E7%A0%94/" style="font-size: 10px;">保研</a> <a href="/tags/%E5%8A%A8%E6%BC%AB/" style="font-size: 10px;">动漫</a> <a href="/tags/%E5%8C%97%E4%BA%AC/" style="font-size: 10px;">北京</a> <a href="/tags/%E5%9B%9E%E5%BF%86/" style="font-size: 10px;">回忆</a> <a href="/tags/%E5%9B%BD%E9%99%85%E8%B1%A1%E6%A3%8B/" style="font-size: 12.5px;">国际象棋</a> <a href="/tags/%E5%A4%8D%E5%8F%98/" style="font-size: 10px;">复变</a> <a href="/tags/%E5%A4%AA%E7%A9%BA/" style="font-size: 10px;">太空</a> <a href="/tags/%E5%BC%80%E6%BA%90/" style="font-size: 10px;">开源</a> <a href="/tags/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">微信读书</a> <a href="/tags/%E6%89%8B%E5%B7%A5/" style="font-size: 10px;">手工</a> <a href="/tags/%E6%8E%A7%E5%88%B6/" style="font-size: 10px;">控制</a> <a href="/tags/%E6%95%99%E7%A8%8B/" style="font-size: 11.25px;">教程</a> <a href="/tags/%E6%95%B0%E5%AD%A6/" style="font-size: 10px;">数学</a> <a href="/tags/%E6%95%B0%E7%94%B5/" style="font-size: 10px;">数电</a> <a href="/tags/%E6%96%B0%E5%B9%B4/" style="font-size: 11.25px;">新年</a> <a href="/tags/%E6%97%A5%E5%BF%97/" style="font-size: 16.25px;">日志</a> <a href="/tags/%E6%98%8E%E6%97%A5%E6%96%B9%E8%88%9F/" style="font-size: 10px;">明日方舟</a> <a href="/tags/%E6%98%A5%E5%A4%A9/" style="font-size: 11.25px;">春天</a> <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" style="font-size: 10px;">服务器</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" style="font-size: 12.5px;">机器人</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6/" style="font-size: 10px;">机器人学</a> <a href="/tags/%E6%9D%82%E8%B0%88/" style="font-size: 18.75px;">杂谈</a> <a href="/tags/%E6%A8%A1%E7%94%B5/" style="font-size: 10px;">模电</a> <a href="/tags/%E6%B7%B1%E5%9C%B3/" style="font-size: 11.25px;">深圳</a> <a href="/tags/%E6%BD%AE%E5%B7%9E/" style="font-size: 10px;">潮州</a> <a href="/tags/%E7%94%9F%E6%B4%BB/" style="font-size: 20px;">生活</a> <a href="/tags/%E7%94%B5%E5%AD%90/" style="font-size: 15px;">电子</a> <a href="/tags/%E7%94%B5%E5%BD%B1/" style="font-size: 11.25px;">电影</a> <a href="/tags/%E7%94%B5%E8%B5%9B/" style="font-size: 10px;">电赛</a> <a href="/tags/%E7%A1%AC%E4%BB%B6/" style="font-size: 12.5px;">硬件</a> <a href="/tags/%E7%A7%8B%E5%A4%A9/" style="font-size: 12.5px;">秋天</a> <a href="/tags/%E7%AC%94%E8%AE%B0/" style="font-size: 17.5px;">笔记</a> <a href="/tags/%E7%BD%91%E7%AB%99/" style="font-size: 12.5px;">网站</a> <a href="/tags/%E8%A5%BF%E5%AE%89/" style="font-size: 17.5px;">西安</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA/" style="font-size: 12.5px;">计算机</a> <a href="/tags/%E8%AF%97/" style="font-size: 10px;">诗</a> <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" style="font-size: 11.25px;">读书笔记</a> <a href="/tags/%E9%87%8D%E5%BA%86/" style="font-size: 10px;">重庆</a> <a href="/tags/%E9%98%85%E8%AF%BB/" style="font-size: 11.25px;">阅读</a>
+    </div>
+    
+      <script>
+        var maxTagcloud = parseInt(17);
+        var tags_length = parseInt(42);
+        var tags_arr = [];
+        for(var i = 0; i < tags_length; i++){
+          tags_arr.push(i);
+        }
+        tags_arr.sort(function (l, r) {
+          return Math.random() > 0.5 ? -1 : 1;
+        });
+        tags_arr = tags_arr.slice(0, maxTagcloud < tags_length ? tags_length - maxTagcloud : 0);
+        for(var tag_i = 0; tag_i < tags_arr.length; tag_i++){
+          document.getElementById("randomtagcloud").children[tags_arr[tag_i]].style.display = 'none';
+        }
+      </script>
+    
+  </div>
+
+    
+        
+        
+        
+  <div class="nexmoe-widget-wrap">
+    <h3 class="nexmoe-widget-title">文章归档</h3>
+    <div class="nexmoe-widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/10/">十月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/09/">九月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">六月 2026</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">四月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/03/">三月 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/02/">二月 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/09/">九月 2025</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/08/">八月 2025</a><span class="archive-list-count">8</span></li></ul>
+    </div>
+  </div>
+
+
+
+    
+        
+        
+        
+   
+    <div class="nexmoe-copyright">
+        &copy; 2026 HongLiu
+        Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
+        & <a href="https://github.com/theme-nexmoe/hexo-theme-nexmoe" target="_blank">Nexmoe</a>
+        <div id="site-runtime" style="font-size:14px;color:#666;padding:8px;border-radius:6px;">
+  本站已运行: <span id="runtime-text">计算中...</span>
+</div>
+<script>
+  function updateRuntime() {
+    const siteLaunchDate = new Date('2025-08-15T01:25:00'); // 替换为您的建站时间
+    const now = new Date();
+    const diff = now - siteLaunchDate;
+
+    const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24) % 365);
+    const hours = Math.floor(diff / (1000 * 60 * 60) % 24);
+    const minutes = Math.floor(diff / (1000 * 60) % 60);
+    const seconds = Math.floor(diff / 1000 % 60);
+
+    let text = "";
+    if (years > 0) text += `${years} 年 `;
+    text += `${days} 天 ${hours} 小时 ${minutes} 分 ${seconds} 秒`;
+    
+    document.getElementById('runtime-text').innerText = text;
+  }
+  // 初始加载立即执行
+  updateRuntime();
+  // 每秒更新一次
+  setInterval(updateRuntime, 1000);
+</script>
+
+    </div>
+</div><!-- .nexmoe-drawer --></div><div id="nexmoe-content"><div class="nexmoe-primary"><div class="nexmoe-post">
+  <article>
+    
+        <div class="nexmoe-post-cover"> 
+            <img src="/image/banner_2.png" alt="Vibe日记-两个数据实时显示页面" loading="lazy">
+            <h1>Vibe日记-两个数据实时显示页面</h1>
+        </div>
+    
+    
+    <div class="nexmoe-post-meta">
+    <div class="nexmoe-rainbow">
+        <a class="nexmoefont icon-calendar-fill">2026年12月02日</a>
+        
+            <a class="nexmoefont icon-appstore-fill -link" href="/categories/%E6%8E%A2%E7%B4%A2%E6%97%A5%E8%AE%B0/">探索日记</a>
+        
+        
+    <a><i class="nexmoefont icon-areachart"></i>约2.9k字</a>
+    <a><i class="nexmoefont icon-time-circle-fill"></i>预计需要9分钟</a>
+
+        
+    </div>
+    
+    
+    
+    
+    
+</div>
+
+    <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近安装了Antigravity，并通过不知道哪来的一个月优惠开通了Gemini的Pro。俗话讲「拿着锤子看谁都像钉子」，所以再一次陷入了Vibe Coding的热潮（并且反重力的额度我目前根本用不完）。最近一两个月使用微信读书阅读很频繁，问过AI发现微信读书竟然有很方便的API接口，并且给的数据也很全（真不愧是腾讯最后的良心），于是使用Gemini搓了一版微信读书的数据实时显示。由于被各种AI泛滥风格轰炸得比较过敏了，于是这一次在制作的过程也比较注意一些设计的风格化。</p>
+<p>搓完了微信阅读的页面之后，回去看自己Lichess的数据显示，越看越不顺眼，于是把这个页面也重制迭代了一版，主要工作也是风格化，借鉴FIDE国际棋联最近世界冠军赛页面UI的平面设计，做了一个平面化的展示。</p>
+<p>所以，这大概是主要是VibeCoding过程分享，和一些Vibe的经验总结……</p>
+<h2 id="设计过程"><a href="#设计过程" class="headerlink" title="设计过程"></a>设计过程</h2><p>本次两个页面的设计全程都是通过Antigravity和AI进行对话交互出来的，我并没有打开看过文章中的任意一行代码（），并且我的前端编程经验仍然为0；所以我不认为这是「我的作品」。但是，以「我与AI的作品」的角度来讲，我觉得这里也有很多可以分享的东西，和经验。所以，我想先从设计的过程开始讲起，然后讲讲在这个过程中的经验总结。</p>
+<h3 id="微信读书"><a href="#微信读书" class="headerlink" title="微信读书"></a>微信读书</h3><p>故事应当从我发现微信读书的API开始讲起。在<a target="_blank" rel="noopener" href="https://weread.qq.com/r/weread-skills">这个页面</a>可以看到微信读书官方的API。这个页面相当暴力简洁，只有安装skill和获取API key两个部分 <del>我的天呐微信读书大人</del>。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/1.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>于是我把APIkey丢给Gemini，让它把所有可获取的数据给我列了出来。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/2.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>基本看了一圈想要的数据都有之后，便开始和Gemini讨论展示页面的实现。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/3.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>Gemini提到了最好需要在服务器上部署一个轻量API代理服务，来避免APIkey存入我这个纯静态的博客前端代码中。</p>
+<p>幸运(?)的是，我前几天刚好在服务器上也部署了Claude Code，因此，在Gemini大人和我敲定数据获取的具体方案之后，直接让Gemini写一个部署文档，我充当人肉交换机复制粘贴到服务器的终端上，一来一回就把数据获取给搞定了。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/4.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>然后就是内容设计环节了，这部分还是比较简单的，提需求，等验收。真正比较折腾的，还是风格化的步骤。不出所料地，Gemini虽然据称有着比较高的美商和taste，也基本按照我所给的配色完成了初版数据页的构造，不过，在各种细节上，还是有各种「AI味」——例如不协调的颜色搭配、依旧顽固的圆角和科技风的悬停强调按钮设计。</p>
+<p>（这里似乎应该放点初版的图片但很不幸我并没有截，因为其实也没想到现在会心血来潮写这个。）</p>
+<p>继续和AI打磨各种细节，同时构思有创意的展示设计。Gemini在细节的修复方面，确实是比之前用过的其他模型要通人性一些，理解问题很到位。</p>
+<p>这个微信读书数据页面，我想做成比较「书香味」但同时数据显示上也具有现代感的页面选择了深浅棕色和纸黄色作为主要配色；选择了无圆角的简洁设计。在和AI的交流中，确定了比较有创意的元素：「最近在读」和「最近读完」版块，使用类似借书卡的竖直卡片设计，正面放封面和关键信息、还有阅读进度条或总字数；背面则是更多详细信息的展示。</p>
+<p>（说是VibeCoding，其实要说的话也不少，比起「许愿」，更像是一个需要知道自己设计细节的「甲方」……）（不过也颇有一种委员长微操之感）</p>
+<p>（Gemini，你记一下，我页面做如下部署……）</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/5.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>经过一天左右的迭代差不多是把雏形做完了。总体看起来还算过得去，但总觉得少了点特别的东西。所以，继续运用Gemini敢于开放的思维，让它给提了几批创意性的展示方案。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/6.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>最终决定在「借书卡」的这个元素上，去做一个由书籍的各项参数综合计算出来的、每本书基本独特的一个几何藏书纹纹理设计。这是AI的初步方案：</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/7.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>我觉得还挺有意思的。</p>
+<p>所以，这大概就是这个独特小玩意最终的效果了：</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/8.png" alt="img" data-caption="img" loading="lazy"></p>
+<h3 id="Lichess"><a href="#Lichess" class="headerlink" title="Lichess"></a>Lichess</h3><p>搓完了微信读书页面，看自己之前Vibe出来的Lichess数据页面看哪哪不爽。虽然已经两个月没在Lichess上面下棋了（好吧其他平台也没有，就是打完市赛纯摆了两个月），但是，最近正好是<strong>国际象棋世界冠军赛</strong>！在看比赛的过程中，发现国际棋联官方的直播界面和宣传海报使用的UI十分的高级（见下图），于是，萌生并且实践了重制升级Lichess数据展示页的想法。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/9.jpg" alt="img" data-caption="img" loading="lazy"></p>
+<p>顺带一提，这次世冠赛我站乌兹别克斯坦小伙辛达洛夫。辛达洛夫今年以来确实是太猛了。</p>
+<p>又是Gemini出动的时候了。丢给了它FIDE的世冠赛官网，和相关海报图片，让它自行分析设计风格，做一个demo，过我这一关之后提炼出一个设计规范文档，后续再丢给数据文章页面移植进去。</p>
+<p>这时候就体现出Gemini强大的多模态优势了，图片、网站截图无缝接入分析当中，并且对于字体、装饰元素的分析都相当准确。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/10.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>这里我参考FIDE的界面之后，希望设计的风格是融入黑白棋盘格元素作为边沿点缀，配色上，主要采用曜石黑#08090B和象牙白#F4F1EA（这名字也是Gemini起的），辅助元素是垫底的青灰色#9eb0a2和点缀的翠绿#39c874。卡片和上一个页面一样是无圆角、扁平化的整洁几何构型。在这个页面上，英文字体采用了和FIDE官网一样的窄体粗黑Mona Sans呈现现代感和体积感。对比强烈，我没有再添加什么花纹纹理。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/11.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>随后仍然是和AI的细节打磨环节。Gemini很省心，很好👍。</p>
+<p>完成了整体风格设计之后，好像感觉可以收工了，但又有点无聊。所以进入创意工坊环节。在Gemini的头脑风暴和我的严格筛选（大嘘）之后，敲定了添加常用开局分析和各个时间段的活跃程度分析。</p>
+<p><img onerror="imgOnError(this);" data-fancybox="gallery" src="/image/Data-Show/12.png" alt="img" data-caption="img" loading="lazy"></p>
+<p>所以这个工程在一天之内就也完成了，总体效果很满意。</p>
+<h2 id="经验"><a href="#经验" class="headerlink" title="经验"></a>经验</h2><p>一句话总结，那当然就是：VibeCoding好快乐啊。</p>
+<p>不过正经地说，在这次过程之中，确实也学到了一些经验。</p>
+<h3 id="信AI、交给AI、放手AI"><a href="#信AI、交给AI、放手AI" class="headerlink" title="信AI、交给AI、放手AI"></a>信AI、交给AI、放手AI</h3><p>如果没有AI以及Agent，我做梦也想不到在三天时间内，能够搭出来两个这样美丽(?)且没什么bug的页面。2026年的AI对于我来讲还是太科幻了。</p>
+<p>曾经我是一个在agent软件的设置中喜欢选择手动确认的人。尽管根本看不懂Copilot要执行的是什么鬼命令，但一味地按下Enter似乎能带来一丝安全感。不过，现在我已经完全放开agent的权限了，想要什么自己拿。因为随着工程量的增大和多线程的需求增长（例如同时开多个agent搓各种不同的任务），手动确认完全大大拖累了工作效率，并且我也没法专心在agent干活的过程去看百合小说。</p>
+<p>所以，只要任务没有致命安全隐患（碰到系统什么的），我已经完全放开AI的权限，海阔天空。不过，在任务开始之前，我还是会预先了解、沟通任务的基本方案，这一点可以参考下面提需求那一节的叙述。</p>
+<p>还有一件事。许许多多的实时表明，虽然AI是用人类的语言训练的，但随着其自身的迭代发展，「AI方言」正在变得越来越现实。我看到许多AI加密通话的案例，还有思维链当中完全消失的英文空格什么的；有人说，GPT新模型并不是不会说话了，而是其表达的目的地并非人类，而是对接任务的AI。对于我而言，在配置微信读书页面的数据获取服务的过程中，直接使本地电脑的gemini和服务器上的claude进行沟通，在这个任务上可以说省去了90%的人类工作。所以，该交给AI的交给AI，该自动化的自动化，我还是老老实实做个甲方比较好。</p>
+<h3 id="提需求是一门艺术"><a href="#提需求是一门艺术" class="headerlink" title="提需求是一门艺术"></a>提需求是一门艺术</h3><p>甲方也是有梦想的。</p>
+<p>许愿式编程不可取。快速发展的AI，越来越像荧幕上的「许愿柳」或者更魔鬼一些的「猴爪」。经常看到各种个人网站或者「开源项目」，明显使用许愿式的编程去做交互界面（也可能是没用心做），结果就是AI用所谓「现代」「科技感」的一些神秘元素，在在各种有特色的设计风格之间端水出了千篇一律的神秘圆角渐变风。看多了就会感到恶心。</p>
+<p>既然动手做的部分已经被AI全权接手了，那么，人类应当在提需求和验收的部分更加上心，才能做到1+1&gt;2。我会保证展示的内容尽量关键正确且克制，防止数据展示页面变成长篇累牍不知所云AI幻觉叠加的一坨产物；在AI动手做之前先确认好整个实现方案而非口头简单定义，去除说明书一般的各式小字。我会尽可能加入自己的点子，让页面元素不太平凡。</p>
+<h3 id="写这两个页面到底有什么用呢？"><a href="#写这两个页面到底有什么用呢？" class="headerlink" title="写这两个页面到底有什么用呢？"></a>写这两个页面到底有什么用呢？</h3><p>我在想，写这两个数据展示页面的意义到底有多大。应该，没有多大。孤芳自赏的成分更多。</p>
+<p>不过很好玩啊，按摩了我的大脑。令人唏嘘的是，十月开坑的国象市赛复盘至今只写到第二盘，这个大前天(11.30)才想出来的东西却在三天的时间内大干快上，立马搓完了。或许这更近似于一种娱乐，不过谁说这种娱乐性质的VibeCoding训练营没有带来一丝收获呢？</p>
+<hr>
+<p>不行了世冠赛好有意思，每天熬夜看。我要去看新一盘的实况了。辛达洛夫加油。</p>
+<p>写于2026-12-03</p>
+
+    
+  </article>
+
+  
+      
+
+  
+  
+  <div class="nexmoe-post-meta nexmoe-rainbow">
+   
+    
+        <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E5%9B%BD%E9%99%85%E8%B1%A1%E6%A3%8B/" rel="tag">国际象棋</a> <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E6%97%A5%E5%BF%97/" rel="tag">日志</a> <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E7%BD%91%E7%AB%99/" rel="tag">网站</a> <a class="nexmoefont icon-tag-fill -none-link" href="/tags/%E9%98%85%E8%AF%BB/" rel="tag">阅读</a>
+    
+</div>
+  
+  
+    <script async src="/js/copy-codeblock.js?v=1796278559187"></script>
+  
+
+  
+      <div class="nexmoe-post-footer">
+          <div id="comment-card" class="comment-card">
+  <div class="main-title-bar">
+    <div class="main-title-dot"></div>
+    <div class="main-title">评论</div>
+  </div>
+  <div id="twikoo" class="twikoo-container">
+    <div class="twikoo-loading">评论加载中…</div>
+    <div class="twikoo-error" style="display:none;color:#999;margin-top:8px;">评论加载失败，若持续失败请联系站长或稍后重试。</div>
+  </div>
+</div>
+<script>
+  // 动态注入 Twikoo 脚本并添加错误回退
+  (function(){
+    function tryLoad(src, onload, onerror){
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = onload;
+      s.onerror = onerror;
+      (document.head || document.body).appendChild(s);
+    }
+
+    function showError(){
+      var err = document.querySelector('#twikoo .twikoo-error');
+      var load = document.querySelector('#twikoo .twikoo-loading');
+      if(load) load.style.display = 'none';
+      if(err) err.style.display = 'block';
+    }
+
+    function initTwikoo(){
+      try{
+        var env = 'https://twikoo-hongliuicu.vercel.app';
+        if(!twikoo || typeof twikoo.init !== 'function'){
+          showError();
+          return;
+        }
+        twikoo.init({
+          envId: env,
+          el: '#twikoo',
+          path: location.pathname,
+          visitor: false
+        });
+        setTimeout(function(){
+          var container = document.getElementById('twikoo');
+          var load = container.querySelector('.twikoo-loading');
+          if(load) load.style.display = 'none';
+          if(container && container.children.length <= 1){
+            showError();
+          }
+        }, 5000);
+      }catch(e){
+        showError();
+      }
+    }
+
+    // 先尝试加载站点同源文件，减少被追踪阻止的概率；若失败再回退到 CDN
+    tryLoad('/js/twikoo.all.min.js', initTwikoo, function(){
+      // fallback to CDN (may still be blocked by tracking prevention)
+      tryLoad('https://cdn.staticfile.org/twikoo/1.6.26/twikoo.all.min.js', initTwikoo, showError);
+    });
+  })();
+</script>
+
+      </div>
+  
+</div></div><div class="nexmoe-post-right">    <div class="nexmoe-fixed">
+        <div class="nexmoe-tool">
+
+            
+
+            
+            
+            <button class="mdui-fab catalog" style="overflow:unset;">
+                <i class="nexmoefont icon-i-catalog"></i>
+                <div class="nexmoe-toc">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E8%BF%87%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">设计过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6"><span class="toc-number">2.1.</span> <span class="toc-text">微信读书</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Lichess"><span class="toc-number">2.2.</span> <span class="toc-text">Lichess</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%8F%E9%AA%8C"><span class="toc-number">3.</span> <span class="toc-text">经验</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%A1AI%E3%80%81%E4%BA%A4%E7%BB%99AI%E3%80%81%E6%94%BE%E6%89%8BAI"><span class="toc-number">3.1.</span> <span class="toc-text">信AI、交给AI、放手AI</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%90%E9%9C%80%E6%B1%82%E6%98%AF%E4%B8%80%E9%97%A8%E8%89%BA%E6%9C%AF"><span class="toc-number">3.2.</span> <span class="toc-text">提需求是一门艺术</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%99%E8%BF%99%E4%B8%A4%E4%B8%AA%E9%A1%B5%E9%9D%A2%E5%88%B0%E5%BA%95%E6%9C%89%E4%BB%80%E4%B9%88%E7%94%A8%E5%91%A2%EF%BC%9F"><span class="toc-number">3.3.</span> <span class="toc-text">写这两个页面到底有什么用呢？</span></a></li></ol></li></ol>
+                </div>
+            </button>
+            
+
+            
+
+            <a href="#nexmoe-content" class="backtop toc-link" aria-label="Back To Top" title="top"><button class="mdui-fab mdui-ripple"><i class="nexmoefont icon-caret-top"></i></button></a>
+        </div>
+    </div>
+</div></div><div id="nexmoe-footer"><!--!--></div><div id="nexmoe-search-space"><div class="search-container"><div class="search-header"><div class="search-input-container"><input class="search-input" type="text" placeholder="搜索" onInput="sinput();"></div><a class="search-close" onclick="sclose();">×</a></div><div class="search-body"></div></div></div><div><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2058306854838448" crossorigin="anonymous"></script>
+</div></body></html>
