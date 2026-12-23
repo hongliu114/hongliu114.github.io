@@ -896,3 +896,11 @@ article.nexmoe-py .nexmoe-py ul li:hover > a .py-link-des {
         transform: none;
     }
 }
+/* 侧边栏「十年之约」按钮 logo：SVG 轮廓跟随按钮文字/图标颜色自适应填色 */
+.nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item i.icon-foreverblog {
+    font-size: 0;
+    line-height: 0;
+    background-color: currentColor;
+    -webkit-mask: url('/image/foreverblog.svg') no-repeat center / contain;
+    mask: url('/image/foreverblog.svg') no-repeat center / contain;
+}
